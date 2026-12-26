@@ -1,0 +1,4931 @@
+// Copyright (C) 1991-2008 Altera Corporation
+// Your use of Altera Corporation's design tools, logic functions 
+// and other software and tools, and its AMPP partner logic 
+// functions, and any output files from any of the foregoing 
+// (including device programming or simulation files), and any 
+// associated documentation or information are expressly subject 
+// to the terms and conditions of the Altera Program License 
+// Subscription Agreement, Altera MegaCore Function License 
+// Agreement, or other applicable license agreement, including, 
+// without limitation, that your use is for the sole purpose of 
+// programming logic devices manufactured by Altera and sold by 
+// Altera or its authorized distributors.  Please refer to the 
+// applicable agreement for further details.
+
+// VENDOR "Altera"
+// PROGRAM "Quartus II"
+// VERSION "Version 8.1 Build 163 10/28/2008 SJ Web Edition"
+
+// DATE "12/27/2026 01:51:28"
+
+// 
+// Device: Altera EPF10K30ETC144-1 Package TQFP144
+// 
+
+// 
+// This Verilog file should be used for Custom Verilog HDL only
+// 
+
+`timescale 1 ps/ 1 ps
+
+module elevator_controller (
+	clk,
+	reset,
+	request_sw,
+	hex0,
+	moving_up,
+	moving_down,
+	door_open,
+	pending_led,
+	current_floor);
+input 	clk;
+input 	reset;
+input 	[3:0] request_sw;
+output 	[6:0] hex0;
+output 	moving_up;
+output 	moving_down;
+output 	door_open;
+output 	[3:0] pending_led;
+output 	[1:0] current_floor;
+
+wire gnd = 1'b0;
+wire vcc = 1'b1;
+
+tri1 devclrn;
+tri1 devpor;
+tri1 devoe;
+// synopsys translate_off
+initial $sdf_annotate("elevator_controller_v.sdo");
+// synopsys translate_on
+
+wire \pending_d~814_combout ;
+wire \pending_d~815_combout ;
+wire \state~1376_combout ;
+wire \Equal0~353_combout ;
+wire \Equal0~355_combout ;
+wire \Equal0~357_combout ;
+wire \Equal0~380 ;
+wire \Equal0~359_combout ;
+wire \Equal0~364_combout ;
+wire \state~1386_combout ;
+wire \state~1387_combout ;
+wire \state~1390_combout ;
+wire \pending~1630_combout ;
+wire \pending~1633_combout ;
+wire \pending~1634_combout ;
+wire \pending~1636_combout ;
+wire \pending~1639_combout ;
+wire \pending~1640_combout ;
+wire \door_elapsed~456_combout ;
+wire \door_elapsed~457_combout ;
+wire \door_elapsed~458_combout ;
+wire \pending~1654_combout ;
+wire \pending~1655_combout ;
+wire \pending~1668_combout ;
+wire \pending~1657_combout ;
+wire \pending~1658_combout ;
+wire \pending~1669_combout ;
+wire \reset~dataout ;
+wire \clk~dataout ;
+wire \Decoder2~34_combout ;
+wire \Mux2~14_combout ;
+wire \pending~1628_combout ;
+wire \Mux0~58_combout ;
+wire \Mux0~59_combout ;
+wire \state~1385_combout ;
+wire \count_rtl_0|wysi_counter|counter_cell[0]~COUT ;
+wire \count_rtl_0|wysi_counter|counter_cell[1]~COUT ;
+wire \count_rtl_0|wysi_counter|counter_cell[2]~COUT ;
+wire \count_rtl_0|wysi_counter|counter_cell[3]~COUT ;
+wire \count_rtl_0|wysi_counter|counter_cell[4]~COUT ;
+wire \count_rtl_0|wysi_counter|counter_cell[5]~COUT ;
+wire \count_rtl_0|wysi_counter|counter_cell[6]~COUT ;
+wire \count_rtl_0|wysi_counter|counter_cell[7]~COUT ;
+wire \count_rtl_0|wysi_counter|counter_cell[8]~COUT ;
+wire \count_rtl_0|wysi_counter|counter_cell[9]~COUT ;
+wire \count_rtl_0|wysi_counter|counter_cell[10]~COUT ;
+wire \count_rtl_0|wysi_counter|counter_cell[11]~COUT ;
+wire \count_rtl_0|wysi_counter|counter_cell[12]~COUT ;
+wire \count_rtl_0|wysi_counter|counter_cell[13]~COUT ;
+wire \count_rtl_0|wysi_counter|counter_cell[14]~COUT ;
+wire \Equal0~377 ;
+wire \Equal0~363_combout ;
+wire \count_rtl_0|wysi_counter|counter_cell[15]~COUT ;
+wire \count_rtl_0|wysi_counter|counter_cell[16]~COUT ;
+wire \count_rtl_0|wysi_counter|counter_cell[17]~COUT ;
+wire \count_rtl_0|wysi_counter|counter_cell[18]~COUT ;
+wire \count_rtl_0|wysi_counter|counter_cell[19]~COUT ;
+wire \count_rtl_0|wysi_counter|counter_cell[20]~COUT ;
+wire \count_rtl_0|wysi_counter|counter_cell[21]~COUT ;
+wire \count_rtl_0|wysi_counter|counter_cell[22]~COUT ;
+wire \Equal0~374 ;
+wire \Equal0~362_combout ;
+wire \count_rtl_0|wysi_counter|counter_cell[23]~COUT ;
+wire \count_rtl_0|wysi_counter|counter_cell[24]~COUT ;
+wire \count_rtl_0|wysi_counter|counter_cell[25]~COUT ;
+wire \count_rtl_0|wysi_counter|counter_cell[26]~COUT ;
+wire \count_rtl_0|wysi_counter|counter_cell[27]~COUT ;
+wire \count_rtl_0|wysi_counter|counter_cell[28]~COUT ;
+wire \count_rtl_0|wysi_counter|counter_cell[29]~COUT ;
+wire \count_rtl_0|wysi_counter|counter_cell[30]~COUT ;
+wire \Equal0~371 ;
+wire \Equal0~361_combout ;
+wire \Equal0~340_combout ;
+wire \state~1371_combout ;
+wire \door_elapsed~455_combout ;
+wire \door_elapsed~467 ;
+wire \door_elapsed~461_combout ;
+wire \door_elapsed~regout ;
+wire \state~1375_combout ;
+wire \Mux1~14_combout ;
+wire \below~56_combout ;
+wire \below~57_combout ;
+wire \state~1367_combout ;
+wire \state~1383_combout ;
+wire \state~1363_combout ;
+wire \state_d.IDLE~47_combout ;
+wire \state_d.IDLE~46_combout ;
+wire \state_d.IDLE~48_combout ;
+wire \state~1381_combout ;
+wire \state~1382_combout ;
+wire \state.IDLE~regout ;
+wire \Decoder2~33_combout ;
+wire \pending~1645_combout ;
+wire \pending~1646_combout ;
+wire \LessThan6~22_combout ;
+wire \pending~1708 ;
+wire \pending~1710 ;
+wire \pending~1667_combout ;
+wire \pending_d~3_combout ;
+wire \Mux1~15_combout ;
+wire \state~1372_combout ;
+wire \state~1374_combout ;
+wire \state.DOOR~regout ;
+wire \pending~1703 ;
+wire \pending~1705 ;
+wire \pending~1664_combout ;
+wire \pending_d~0_combout ;
+wire \Mux2~15_combout ;
+wire \state~1373_combout ;
+wire \pending~1635_combout ;
+wire \pending~1637_combout ;
+wire \pending~1631_combout ;
+wire \pending~1632_combout ;
+wire \pending~1687 ;
+wire \pending~1665_combout ;
+wire \pending_d~1_combout ;
+wire \above~55_combout ;
+wire \above~56_combout ;
+wire \state~1388_combout ;
+wire \state~1412 ;
+wire \state~1391_combout ;
+wire \state.UP~regout ;
+wire \pending~1641_combout ;
+wire \pending~1642_combout ;
+wire \pending~1694 ;
+wire \pending~1666_combout ;
+wire \pending_d~2_combout ;
+wire \always1~8_combout ;
+wire \state~1366_combout ;
+wire \state~1368_combout ;
+wire \state~1369_combout ;
+wire \state~1364_combout ;
+wire \state~1365_combout ;
+wire \state.DOWN~regout ;
+wire \pending_d~813_combout ;
+wire \Mux0~56_combout ;
+wire \pending_d~812_combout ;
+wire \Mux0~57_combout ;
+wire \Selector9~252_combout ;
+wire \always1~9_combout ;
+wire \floor_d[1]~215_combout ;
+wire \floor_d[1]~216_combout ;
+wire \Selector9~253_combout ;
+wire \Decoder2~32_combout ;
+wire \Decoder2~38_combout ;
+wire \floor[0]~363_regout ;
+wire \floor[1]~364_regout ;
+wire [1:0] floor;
+wire [3:0] pending;
+wire [3:0] req_meta;
+wire [3:0] req_prev;
+wire [3:0] req_sync;
+wire [3:0] \request_sw~dataout ;
+wire [31:0] \count_rtl_0|wysi_counter|q ;
+
+
+// atom is at LC6_D23
+flex10ke_lcell \pending_d~814 (
+// Equation(s):
+// \pending_d~814_combout  = \pending_d~0_combout  & (floor[0] # floor[1] # !\state.DOOR~regout )
+
+	.dataa(\state.DOOR~regout ),
+	.datab(floor[0]),
+	.datac(floor[1]),
+	.datad(\pending_d~0_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\pending_d~814_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \pending_d~814 .clock_enable_mode = "false";
+defparam \pending_d~814 .lut_mask = "fd00";
+defparam \pending_d~814 .operation_mode = "normal";
+defparam \pending_d~814 .output_mode = "comb_only";
+defparam \pending_d~814 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC6_D33
+flex10ke_lcell \pending_d~815 (
+// Equation(s):
+// \pending_d~815_combout  = \pending_d~3_combout  & (!\state.DOOR~regout  # !floor[1] # !floor[0])
+
+	.dataa(floor[0]),
+	.datab(floor[1]),
+	.datac(\state.DOOR~regout ),
+	.datad(\pending_d~3_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\pending_d~815_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \pending_d~815 .clock_enable_mode = "false";
+defparam \pending_d~815 .lut_mask = "7f00";
+defparam \pending_d~815 .operation_mode = "normal";
+defparam \pending_d~815 .output_mode = "comb_only";
+defparam \pending_d~815 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC6_D26
+flex10ke_lcell \state~1376 (
+// Equation(s):
+// \state~1376_combout  = \Mux0~59_combout  & (\state.UP~regout  # \state.DOWN~regout  # !\state.IDLE~regout )
+
+	.dataa(\state.IDLE~regout ),
+	.datab(\state.UP~regout ),
+	.datac(\state.DOWN~regout ),
+	.datad(\Mux0~59_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\state~1376_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \state~1376 .clock_enable_mode = "false";
+defparam \state~1376 .lut_mask = "fd00";
+defparam \state~1376 .operation_mode = "normal";
+defparam \state~1376 .output_mode = "comb_only";
+defparam \state~1376 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC1_C36
+flex10ke_lcell \count_rtl_0|wysi_counter|counter_cell[24] (
+// Equation(s):
+// \count_rtl_0|wysi_counter|q [24] = DFFEA((\count_rtl_0|wysi_counter|q [24] $ \count_rtl_0|wysi_counter|counter_cell[23]~COUT ) & \state~1385_combout , GLOBAL(\clk~dataout ), , , , , )
+// \count_rtl_0|wysi_counter|counter_cell[24]~COUT  = CARRY(\count_rtl_0|wysi_counter|q [24] & (\count_rtl_0|wysi_counter|counter_cell[23]~COUT ))
+
+	.dataa(vcc),
+	.datab(\state~1385_combout ),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(\count_rtl_0|wysi_counter|counter_cell[23]~COUT ),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(\count_rtl_0|wysi_counter|q [24]),
+	.cout(\count_rtl_0|wysi_counter|counter_cell[24]~COUT ),
+	.cascout());
+// synopsys translate_off
+defparam \count_rtl_0|wysi_counter|counter_cell[24] .cin_used = "true";
+defparam \count_rtl_0|wysi_counter|counter_cell[24] .clock_enable_mode = "false";
+defparam \count_rtl_0|wysi_counter|counter_cell[24] .lut_mask = "3ca0";
+defparam \count_rtl_0|wysi_counter|counter_cell[24] .operation_mode = "clrb_cntr";
+defparam \count_rtl_0|wysi_counter|counter_cell[24] .output_mode = "reg_only";
+defparam \count_rtl_0|wysi_counter|counter_cell[24] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC5_C36
+flex10ke_lcell \count_rtl_0|wysi_counter|counter_cell[28] (
+// Equation(s):
+// \count_rtl_0|wysi_counter|q [28] = DFFEA((\count_rtl_0|wysi_counter|q [28] $ \count_rtl_0|wysi_counter|counter_cell[27]~COUT ) & \state~1385_combout , GLOBAL(\clk~dataout ), , , , , )
+// \count_rtl_0|wysi_counter|counter_cell[28]~COUT  = CARRY(\count_rtl_0|wysi_counter|q [28] & (\count_rtl_0|wysi_counter|counter_cell[27]~COUT ))
+
+	.dataa(vcc),
+	.datab(\state~1385_combout ),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(\count_rtl_0|wysi_counter|counter_cell[27]~COUT ),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(\count_rtl_0|wysi_counter|q [28]),
+	.cout(\count_rtl_0|wysi_counter|counter_cell[28]~COUT ),
+	.cascout());
+// synopsys translate_off
+defparam \count_rtl_0|wysi_counter|counter_cell[28] .cin_used = "true";
+defparam \count_rtl_0|wysi_counter|counter_cell[28] .clock_enable_mode = "false";
+defparam \count_rtl_0|wysi_counter|counter_cell[28] .lut_mask = "3ca0";
+defparam \count_rtl_0|wysi_counter|counter_cell[28] .operation_mode = "clrb_cntr";
+defparam \count_rtl_0|wysi_counter|counter_cell[28] .output_mode = "reg_only";
+defparam \count_rtl_0|wysi_counter|counter_cell[28] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC1_C34
+flex10ke_lcell \count_rtl_0|wysi_counter|counter_cell[16] (
+// Equation(s):
+// \count_rtl_0|wysi_counter|q [16] = DFFEA((\count_rtl_0|wysi_counter|q [16] $ \count_rtl_0|wysi_counter|counter_cell[15]~COUT ) & \state~1385_combout , GLOBAL(\clk~dataout ), , , , , )
+// \count_rtl_0|wysi_counter|counter_cell[16]~COUT  = CARRY(\count_rtl_0|wysi_counter|q [16] & (\count_rtl_0|wysi_counter|counter_cell[15]~COUT ))
+
+	.dataa(vcc),
+	.datab(\state~1385_combout ),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(\count_rtl_0|wysi_counter|counter_cell[15]~COUT ),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(\count_rtl_0|wysi_counter|q [16]),
+	.cout(\count_rtl_0|wysi_counter|counter_cell[16]~COUT ),
+	.cascout());
+// synopsys translate_off
+defparam \count_rtl_0|wysi_counter|counter_cell[16] .cin_used = "true";
+defparam \count_rtl_0|wysi_counter|counter_cell[16] .clock_enable_mode = "false";
+defparam \count_rtl_0|wysi_counter|counter_cell[16] .lut_mask = "3ca0";
+defparam \count_rtl_0|wysi_counter|counter_cell[16] .operation_mode = "clrb_cntr";
+defparam \count_rtl_0|wysi_counter|counter_cell[16] .output_mode = "reg_only";
+defparam \count_rtl_0|wysi_counter|counter_cell[16] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC5_C34
+flex10ke_lcell \count_rtl_0|wysi_counter|counter_cell[20] (
+// Equation(s):
+// \count_rtl_0|wysi_counter|q [20] = DFFEA((\count_rtl_0|wysi_counter|q [20] $ \count_rtl_0|wysi_counter|counter_cell[19]~COUT ) & \state~1385_combout , GLOBAL(\clk~dataout ), , , , , )
+// \count_rtl_0|wysi_counter|counter_cell[20]~COUT  = CARRY(\count_rtl_0|wysi_counter|q [20] & (\count_rtl_0|wysi_counter|counter_cell[19]~COUT ))
+
+	.dataa(vcc),
+	.datab(\state~1385_combout ),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(\count_rtl_0|wysi_counter|counter_cell[19]~COUT ),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(\count_rtl_0|wysi_counter|q [20]),
+	.cout(\count_rtl_0|wysi_counter|counter_cell[20]~COUT ),
+	.cascout());
+// synopsys translate_off
+defparam \count_rtl_0|wysi_counter|counter_cell[20] .cin_used = "true";
+defparam \count_rtl_0|wysi_counter|counter_cell[20] .clock_enable_mode = "false";
+defparam \count_rtl_0|wysi_counter|counter_cell[20] .lut_mask = "3ca0";
+defparam \count_rtl_0|wysi_counter|counter_cell[20] .operation_mode = "clrb_cntr";
+defparam \count_rtl_0|wysi_counter|counter_cell[20] .output_mode = "reg_only";
+defparam \count_rtl_0|wysi_counter|counter_cell[20] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC1_C32
+flex10ke_lcell \count_rtl_0|wysi_counter|counter_cell[8] (
+// Equation(s):
+// \count_rtl_0|wysi_counter|q [8] = DFFEA((\count_rtl_0|wysi_counter|q [8] $ \count_rtl_0|wysi_counter|counter_cell[7]~COUT ) & \state~1385_combout , GLOBAL(\clk~dataout ), , , , , )
+// \count_rtl_0|wysi_counter|counter_cell[8]~COUT  = CARRY(\count_rtl_0|wysi_counter|q [8] & (\count_rtl_0|wysi_counter|counter_cell[7]~COUT ))
+
+	.dataa(vcc),
+	.datab(\state~1385_combout ),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(\count_rtl_0|wysi_counter|counter_cell[7]~COUT ),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(\count_rtl_0|wysi_counter|q [8]),
+	.cout(\count_rtl_0|wysi_counter|counter_cell[8]~COUT ),
+	.cascout());
+// synopsys translate_off
+defparam \count_rtl_0|wysi_counter|counter_cell[8] .cin_used = "true";
+defparam \count_rtl_0|wysi_counter|counter_cell[8] .clock_enable_mode = "false";
+defparam \count_rtl_0|wysi_counter|counter_cell[8] .lut_mask = "3ca0";
+defparam \count_rtl_0|wysi_counter|counter_cell[8] .operation_mode = "clrb_cntr";
+defparam \count_rtl_0|wysi_counter|counter_cell[8] .output_mode = "reg_only";
+defparam \count_rtl_0|wysi_counter|counter_cell[8] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC5_C32
+flex10ke_lcell \count_rtl_0|wysi_counter|counter_cell[12] (
+// Equation(s):
+// \count_rtl_0|wysi_counter|q [12] = DFFEA((\count_rtl_0|wysi_counter|q [12] $ \count_rtl_0|wysi_counter|counter_cell[11]~COUT ) & \state~1385_combout , GLOBAL(\clk~dataout ), , , , , )
+// \count_rtl_0|wysi_counter|counter_cell[12]~COUT  = CARRY(\count_rtl_0|wysi_counter|q [12] & (\count_rtl_0|wysi_counter|counter_cell[11]~COUT ))
+
+	.dataa(vcc),
+	.datab(\state~1385_combout ),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(\count_rtl_0|wysi_counter|counter_cell[11]~COUT ),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(\count_rtl_0|wysi_counter|q [12]),
+	.cout(\count_rtl_0|wysi_counter|counter_cell[12]~COUT ),
+	.cascout());
+// synopsys translate_off
+defparam \count_rtl_0|wysi_counter|counter_cell[12] .cin_used = "true";
+defparam \count_rtl_0|wysi_counter|counter_cell[12] .clock_enable_mode = "false";
+defparam \count_rtl_0|wysi_counter|counter_cell[12] .lut_mask = "3ca0";
+defparam \count_rtl_0|wysi_counter|counter_cell[12] .operation_mode = "clrb_cntr";
+defparam \count_rtl_0|wysi_counter|counter_cell[12] .output_mode = "reg_only";
+defparam \count_rtl_0|wysi_counter|counter_cell[12] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC4_C30
+flex10ke_lcell \count_rtl_0|wysi_counter|counter_cell[3] (
+// Equation(s):
+// \count_rtl_0|wysi_counter|q [3] = DFFEA((\count_rtl_0|wysi_counter|q [3] $ \count_rtl_0|wysi_counter|counter_cell[2]~COUT ) & \state~1385_combout , GLOBAL(\clk~dataout ), , , , , )
+// \count_rtl_0|wysi_counter|counter_cell[3]~COUT  = CARRY(\count_rtl_0|wysi_counter|q [3] & (\count_rtl_0|wysi_counter|counter_cell[2]~COUT ))
+
+	.dataa(vcc),
+	.datab(\state~1385_combout ),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(\count_rtl_0|wysi_counter|counter_cell[2]~COUT ),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(\count_rtl_0|wysi_counter|q [3]),
+	.cout(\count_rtl_0|wysi_counter|counter_cell[3]~COUT ),
+	.cascout());
+// synopsys translate_off
+defparam \count_rtl_0|wysi_counter|counter_cell[3] .cin_used = "true";
+defparam \count_rtl_0|wysi_counter|counter_cell[3] .clock_enable_mode = "false";
+defparam \count_rtl_0|wysi_counter|counter_cell[3] .lut_mask = "3ca0";
+defparam \count_rtl_0|wysi_counter|counter_cell[3] .operation_mode = "clrb_cntr";
+defparam \count_rtl_0|wysi_counter|counter_cell[3] .output_mode = "reg_only";
+defparam \count_rtl_0|wysi_counter|counter_cell[3] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC3_C30
+flex10ke_lcell \count_rtl_0|wysi_counter|counter_cell[2] (
+// Equation(s):
+// \count_rtl_0|wysi_counter|q [2] = DFFEA((\count_rtl_0|wysi_counter|q [2] $ \count_rtl_0|wysi_counter|counter_cell[1]~COUT ) & \state~1385_combout , GLOBAL(\clk~dataout ), , , , , )
+// \count_rtl_0|wysi_counter|counter_cell[2]~COUT  = CARRY(\count_rtl_0|wysi_counter|q [2] & (\count_rtl_0|wysi_counter|counter_cell[1]~COUT ))
+
+	.dataa(vcc),
+	.datab(\state~1385_combout ),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(\count_rtl_0|wysi_counter|counter_cell[1]~COUT ),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(\count_rtl_0|wysi_counter|q [2]),
+	.cout(\count_rtl_0|wysi_counter|counter_cell[2]~COUT ),
+	.cascout());
+// synopsys translate_off
+defparam \count_rtl_0|wysi_counter|counter_cell[2] .cin_used = "true";
+defparam \count_rtl_0|wysi_counter|counter_cell[2] .clock_enable_mode = "false";
+defparam \count_rtl_0|wysi_counter|counter_cell[2] .lut_mask = "3ca0";
+defparam \count_rtl_0|wysi_counter|counter_cell[2] .operation_mode = "clrb_cntr";
+defparam \count_rtl_0|wysi_counter|counter_cell[2] .output_mode = "reg_only";
+defparam \count_rtl_0|wysi_counter|counter_cell[2] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC2_C30
+flex10ke_lcell \count_rtl_0|wysi_counter|counter_cell[1] (
+// Equation(s):
+// \count_rtl_0|wysi_counter|q [1] = DFFEA((\count_rtl_0|wysi_counter|q [1] $ \count_rtl_0|wysi_counter|counter_cell[0]~COUT ) & \state~1385_combout , GLOBAL(\clk~dataout ), , , , , )
+// \count_rtl_0|wysi_counter|counter_cell[1]~COUT  = CARRY(\count_rtl_0|wysi_counter|q [1] & (\count_rtl_0|wysi_counter|counter_cell[0]~COUT ))
+
+	.dataa(vcc),
+	.datab(\state~1385_combout ),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(\count_rtl_0|wysi_counter|counter_cell[0]~COUT ),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(\count_rtl_0|wysi_counter|q [1]),
+	.cout(\count_rtl_0|wysi_counter|counter_cell[1]~COUT ),
+	.cascout());
+// synopsys translate_off
+defparam \count_rtl_0|wysi_counter|counter_cell[1] .cin_used = "true";
+defparam \count_rtl_0|wysi_counter|counter_cell[1] .clock_enable_mode = "false";
+defparam \count_rtl_0|wysi_counter|counter_cell[1] .lut_mask = "3ca0";
+defparam \count_rtl_0|wysi_counter|counter_cell[1] .operation_mode = "clrb_cntr";
+defparam \count_rtl_0|wysi_counter|counter_cell[1] .output_mode = "reg_only";
+defparam \count_rtl_0|wysi_counter|counter_cell[1] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC1_C30
+flex10ke_lcell \count_rtl_0|wysi_counter|counter_cell[0] (
+// Equation(s):
+// \count_rtl_0|wysi_counter|q [0] = DFFEA((!\count_rtl_0|wysi_counter|q [0]) & \state~1385_combout , GLOBAL(\clk~dataout ), , , , , )
+// \count_rtl_0|wysi_counter|counter_cell[0]~COUT  = CARRY(\count_rtl_0|wysi_counter|q [0])
+
+	.dataa(vcc),
+	.datab(\state~1385_combout ),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(\count_rtl_0|wysi_counter|q [0]),
+	.cout(\count_rtl_0|wysi_counter|counter_cell[0]~COUT ),
+	.cascout());
+// synopsys translate_off
+defparam \count_rtl_0|wysi_counter|counter_cell[0] .clock_enable_mode = "false";
+defparam \count_rtl_0|wysi_counter|counter_cell[0] .lut_mask = "33aa";
+defparam \count_rtl_0|wysi_counter|counter_cell[0] .operation_mode = "clrb_cntr";
+defparam \count_rtl_0|wysi_counter|counter_cell[0] .output_mode = "reg_only";
+defparam \count_rtl_0|wysi_counter|counter_cell[0] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC7_C31
+flex10ke_lcell \Equal0~359 (
+// Equation(s):
+// \Equal0~380  = \count_rtl_0|wysi_counter|q [0] & \count_rtl_0|wysi_counter|q [1] & \count_rtl_0|wysi_counter|q [2] & \count_rtl_0|wysi_counter|q [3]
+
+	.dataa(\count_rtl_0|wysi_counter|q [0]),
+	.datab(\count_rtl_0|wysi_counter|q [1]),
+	.datac(\count_rtl_0|wysi_counter|q [2]),
+	.datad(\count_rtl_0|wysi_counter|q [3]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Equal0~359_combout ),
+	.regout(),
+	.cout(),
+	.cascout(\Equal0~380 ));
+// synopsys translate_off
+defparam \Equal0~359 .clock_enable_mode = "false";
+defparam \Equal0~359 .lut_mask = "8000";
+defparam \Equal0~359 .operation_mode = "normal";
+defparam \Equal0~359 .output_mode = "none";
+defparam \Equal0~359 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC7_C30
+flex10ke_lcell \count_rtl_0|wysi_counter|counter_cell[6] (
+// Equation(s):
+// \count_rtl_0|wysi_counter|q [6] = DFFEA((\count_rtl_0|wysi_counter|q [6] $ \count_rtl_0|wysi_counter|counter_cell[5]~COUT ) & \state~1385_combout , GLOBAL(\clk~dataout ), , , , , )
+// \count_rtl_0|wysi_counter|counter_cell[6]~COUT  = CARRY(\count_rtl_0|wysi_counter|q [6] & (\count_rtl_0|wysi_counter|counter_cell[5]~COUT ))
+
+	.dataa(vcc),
+	.datab(\state~1385_combout ),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(\count_rtl_0|wysi_counter|counter_cell[5]~COUT ),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(\count_rtl_0|wysi_counter|q [6]),
+	.cout(\count_rtl_0|wysi_counter|counter_cell[6]~COUT ),
+	.cascout());
+// synopsys translate_off
+defparam \count_rtl_0|wysi_counter|counter_cell[6] .cin_used = "true";
+defparam \count_rtl_0|wysi_counter|counter_cell[6] .clock_enable_mode = "false";
+defparam \count_rtl_0|wysi_counter|counter_cell[6] .lut_mask = "3ca0";
+defparam \count_rtl_0|wysi_counter|counter_cell[6] .operation_mode = "clrb_cntr";
+defparam \count_rtl_0|wysi_counter|counter_cell[6] .output_mode = "reg_only";
+defparam \count_rtl_0|wysi_counter|counter_cell[6] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC6_C30
+flex10ke_lcell \count_rtl_0|wysi_counter|counter_cell[5] (
+// Equation(s):
+// \count_rtl_0|wysi_counter|q [5] = DFFEA((\count_rtl_0|wysi_counter|q [5] $ \count_rtl_0|wysi_counter|counter_cell[4]~COUT ) & \state~1385_combout , GLOBAL(\clk~dataout ), , , , , )
+// \count_rtl_0|wysi_counter|counter_cell[5]~COUT  = CARRY(\count_rtl_0|wysi_counter|q [5] & (\count_rtl_0|wysi_counter|counter_cell[4]~COUT ))
+
+	.dataa(vcc),
+	.datab(\state~1385_combout ),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(\count_rtl_0|wysi_counter|counter_cell[4]~COUT ),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(\count_rtl_0|wysi_counter|q [5]),
+	.cout(\count_rtl_0|wysi_counter|counter_cell[5]~COUT ),
+	.cascout());
+// synopsys translate_off
+defparam \count_rtl_0|wysi_counter|counter_cell[5] .cin_used = "true";
+defparam \count_rtl_0|wysi_counter|counter_cell[5] .clock_enable_mode = "false";
+defparam \count_rtl_0|wysi_counter|counter_cell[5] .lut_mask = "3ca0";
+defparam \count_rtl_0|wysi_counter|counter_cell[5] .operation_mode = "clrb_cntr";
+defparam \count_rtl_0|wysi_counter|counter_cell[5] .output_mode = "reg_only";
+defparam \count_rtl_0|wysi_counter|counter_cell[5] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC5_C30
+flex10ke_lcell \count_rtl_0|wysi_counter|counter_cell[4] (
+// Equation(s):
+// \count_rtl_0|wysi_counter|q [4] = DFFEA((\count_rtl_0|wysi_counter|q [4] $ \count_rtl_0|wysi_counter|counter_cell[3]~COUT ) & \state~1385_combout , GLOBAL(\clk~dataout ), , , , , )
+// \count_rtl_0|wysi_counter|counter_cell[4]~COUT  = CARRY(\count_rtl_0|wysi_counter|q [4] & (\count_rtl_0|wysi_counter|counter_cell[3]~COUT ))
+
+	.dataa(vcc),
+	.datab(\state~1385_combout ),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(\count_rtl_0|wysi_counter|counter_cell[3]~COUT ),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(\count_rtl_0|wysi_counter|q [4]),
+	.cout(\count_rtl_0|wysi_counter|counter_cell[4]~COUT ),
+	.cascout());
+// synopsys translate_off
+defparam \count_rtl_0|wysi_counter|counter_cell[4] .cin_used = "true";
+defparam \count_rtl_0|wysi_counter|counter_cell[4] .clock_enable_mode = "false";
+defparam \count_rtl_0|wysi_counter|counter_cell[4] .lut_mask = "3ca0";
+defparam \count_rtl_0|wysi_counter|counter_cell[4] .operation_mode = "clrb_cntr";
+defparam \count_rtl_0|wysi_counter|counter_cell[4] .output_mode = "reg_only";
+defparam \count_rtl_0|wysi_counter|counter_cell[4] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC8_C30
+flex10ke_lcell \count_rtl_0|wysi_counter|counter_cell[7] (
+// Equation(s):
+// \count_rtl_0|wysi_counter|q [7] = DFFEA((\count_rtl_0|wysi_counter|q [7] $ \count_rtl_0|wysi_counter|counter_cell[6]~COUT ) & \state~1385_combout , GLOBAL(\clk~dataout ), , , , , )
+// \count_rtl_0|wysi_counter|counter_cell[7]~COUT  = CARRY(\count_rtl_0|wysi_counter|q [7] & (\count_rtl_0|wysi_counter|counter_cell[6]~COUT ))
+
+	.dataa(vcc),
+	.datab(\state~1385_combout ),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(\count_rtl_0|wysi_counter|counter_cell[6]~COUT ),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(\count_rtl_0|wysi_counter|q [7]),
+	.cout(\count_rtl_0|wysi_counter|counter_cell[7]~COUT ),
+	.cascout());
+// synopsys translate_off
+defparam \count_rtl_0|wysi_counter|counter_cell[7] .cin_used = "true";
+defparam \count_rtl_0|wysi_counter|counter_cell[7] .clock_enable_mode = "false";
+defparam \count_rtl_0|wysi_counter|counter_cell[7] .lut_mask = "3ca0";
+defparam \count_rtl_0|wysi_counter|counter_cell[7] .operation_mode = "clrb_cntr";
+defparam \count_rtl_0|wysi_counter|counter_cell[7] .output_mode = "reg_only";
+defparam \count_rtl_0|wysi_counter|counter_cell[7] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC8_C31
+flex10ke_lcell \Equal0~364 (
+// Equation(s):
+// \Equal0~364_combout  = (!\count_rtl_0|wysi_counter|q [7] & \count_rtl_0|wysi_counter|q [4] & \count_rtl_0|wysi_counter|q [5] & \count_rtl_0|wysi_counter|q [6]) & CASCADE(\Equal0~380 )
+
+	.dataa(\count_rtl_0|wysi_counter|q [7]),
+	.datab(\count_rtl_0|wysi_counter|q [4]),
+	.datac(\count_rtl_0|wysi_counter|q [5]),
+	.datad(\count_rtl_0|wysi_counter|q [6]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(\Equal0~380 ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Equal0~364_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Equal0~364 .clock_enable_mode = "false";
+defparam \Equal0~364 .lut_mask = "4000";
+defparam \Equal0~364 .operation_mode = "normal";
+defparam \Equal0~364 .output_mode = "comb_only";
+defparam \Equal0~364 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC2_D28
+flex10ke_lcell \state~1386 (
+// Equation(s):
+// \state~1386_combout  = !\Mux0~59_combout  & !\reset~dataout  & !\Mux1~15_combout  & \state.UP~regout 
+
+	.dataa(\Mux0~59_combout ),
+	.datab(\reset~dataout ),
+	.datac(\Mux1~15_combout ),
+	.datad(\state.UP~regout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\state~1386_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \state~1386 .clock_enable_mode = "false";
+defparam \state~1386 .lut_mask = "0100";
+defparam \state~1386 .operation_mode = "normal";
+defparam \state~1386 .output_mode = "comb_only";
+defparam \state~1386 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC3_D26
+flex10ke_lcell \state~1390 (
+// Equation(s):
+// \state~1390_combout  = !\state.UP~regout  & \state.IDLE~regout 
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(\state.UP~regout ),
+	.datad(\state.IDLE~regout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\state~1390_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \state~1390 .clock_enable_mode = "false";
+defparam \state~1390 .lut_mask = "0f00";
+defparam \state~1390 .operation_mode = "normal";
+defparam \state~1390 .output_mode = "comb_only";
+defparam \state~1390 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC4_D23
+flex10ke_lcell \pending~1630 (
+// Equation(s):
+// \pending~1630_combout  = !\state.DOOR~regout  & \state.IDLE~regout 
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(\state.DOOR~regout ),
+	.datad(\state.IDLE~regout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\pending~1630_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \pending~1630 .clock_enable_mode = "false";
+defparam \pending~1630 .lut_mask = "0f00";
+defparam \pending~1630 .operation_mode = "normal";
+defparam \pending~1630 .output_mode = "comb_only";
+defparam \pending~1630 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC7_D30
+flex10ke_lcell \pending~1633 (
+// Equation(s):
+// \pending~1633_combout  = \state~1385_combout  & \pending_d~1_combout  & (!\Decoder2~32_combout  # !\state.DOOR~regout )
+
+	.dataa(\state.DOOR~regout ),
+	.datab(\Decoder2~32_combout ),
+	.datac(\state~1385_combout ),
+	.datad(\pending_d~1_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\pending~1633_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \pending~1633 .clock_enable_mode = "false";
+defparam \pending~1633 .lut_mask = "7000";
+defparam \pending~1633 .operation_mode = "normal";
+defparam \pending~1633 .output_mode = "comb_only";
+defparam \pending~1633 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC2_D26
+flex10ke_lcell \pending~1636 (
+// Equation(s):
+// \pending~1636_combout  = \state.IDLE~regout  & (\always1~8_combout  & \Mux1~15_combout  # !\state.UP~regout )
+
+	.dataa(\state.UP~regout ),
+	.datab(\always1~8_combout ),
+	.datac(\Mux1~15_combout ),
+	.datad(\state.IDLE~regout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\pending~1636_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \pending~1636 .clock_enable_mode = "false";
+defparam \pending~1636 .lut_mask = "d500";
+defparam \pending~1636 .operation_mode = "normal";
+defparam \pending~1636 .output_mode = "comb_only";
+defparam \pending~1636 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC5_D31
+flex10ke_lcell \pending~1639 (
+// Equation(s):
+// \pending~1639_combout  = \state~1385_combout  & \pending_d~2_combout  & (!\Decoder2~33_combout  # !\state.DOOR~regout )
+
+	.dataa(\state.DOOR~regout ),
+	.datab(\Decoder2~33_combout ),
+	.datac(\state~1385_combout ),
+	.datad(\pending_d~2_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\pending~1639_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \pending~1639 .clock_enable_mode = "false";
+defparam \pending~1639 .lut_mask = "7000";
+defparam \pending~1639 .operation_mode = "normal";
+defparam \pending~1639 .output_mode = "comb_only";
+defparam \pending~1639 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC7_D25
+flex10ke_lcell \door_elapsed~456 (
+// Equation(s):
+// \door_elapsed~456_combout  = \door_elapsed~455_combout  & \state.UP~regout  & (!\always1~8_combout  # !\Mux1~15_combout )
+
+	.dataa(\Mux1~15_combout ),
+	.datab(\always1~8_combout ),
+	.datac(\door_elapsed~455_combout ),
+	.datad(\state.UP~regout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\door_elapsed~456_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \door_elapsed~456 .clock_enable_mode = "false";
+defparam \door_elapsed~456 .lut_mask = "7000";
+defparam \door_elapsed~456 .operation_mode = "normal";
+defparam \door_elapsed~456 .output_mode = "comb_only";
+defparam \door_elapsed~456 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC8_D25
+flex10ke_lcell \door_elapsed~458 (
+// Equation(s):
+// \door_elapsed~458_combout  = \state.IDLE~regout  & (\state~1385_combout  & \door_elapsed~regout ) # !\state.IDLE~regout  & (\door_elapsed~455_combout  # \state~1385_combout  & \door_elapsed~regout )
+
+	.dataa(\state.IDLE~regout ),
+	.datab(\door_elapsed~455_combout ),
+	.datac(\state~1385_combout ),
+	.datad(\door_elapsed~regout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\door_elapsed~458_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \door_elapsed~458 .clock_enable_mode = "false";
+defparam \door_elapsed~458 .lut_mask = "f444";
+defparam \door_elapsed~458 .operation_mode = "normal";
+defparam \door_elapsed~458 .output_mode = "comb_only";
+defparam \door_elapsed~458 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC8_D24
+flex10ke_lcell \pending~1654 (
+// Equation(s):
+// \pending~1654_combout  = \state.DOOR~regout  # \Mux0~59_combout  & \state.DOWN~regout  # !\state~1390_combout 
+
+	.dataa(\state~1390_combout ),
+	.datab(\Mux0~59_combout ),
+	.datac(\state.DOWN~regout ),
+	.datad(\state.DOOR~regout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\pending~1654_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \pending~1654 .clock_enable_mode = "false";
+defparam \pending~1654 .lut_mask = "ffd5";
+defparam \pending~1654 .operation_mode = "normal";
+defparam \pending~1654 .output_mode = "comb_only";
+defparam \pending~1654 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC1_D19
+flex10ke_lcell \pending~1657 (
+// Equation(s):
+// \pending~1657_combout  = \state.DOWN~regout  # \Mux0~59_combout  & \state.UP~regout  # !\pending~1630_combout 
+
+	.dataa(\pending~1630_combout ),
+	.datab(\Mux0~59_combout ),
+	.datac(\state.UP~regout ),
+	.datad(\state.DOWN~regout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\pending~1657_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \pending~1657 .clock_enable_mode = "false";
+defparam \pending~1657 .lut_mask = "ffd5";
+defparam \pending~1657 .operation_mode = "normal";
+defparam \pending~1657 .output_mode = "comb_only";
+defparam \pending~1657 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at PIN_126
+flex10ke_io \reset~I (
+	.datain(gnd),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(\reset~dataout ),
+	.padio(reset));
+// synopsys translate_off
+defparam \reset~I .feedback_mode = "from_pin";
+defparam \reset~I .operation_mode = "input";
+defparam \reset~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_124
+flex10ke_io \request_sw[2]~I (
+	.datain(gnd),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(\request_sw~dataout [2]),
+	.padio(request_sw[2]));
+// synopsys translate_off
+defparam \request_sw[2]~I .feedback_mode = "from_pin";
+defparam \request_sw[2]~I .operation_mode = "input";
+defparam \request_sw[2]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_55
+flex10ke_io \clk~I (
+	.datain(gnd),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(\clk~dataout ),
+	.padio(clk));
+// synopsys translate_off
+defparam \clk~I .feedback_mode = "from_pin";
+defparam \clk~I .operation_mode = "input";
+defparam \clk~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at LC5_D34
+flex10ke_lcell \req_meta[2] (
+// Equation(s):
+// req_meta[2] = DFFEA(!\reset~dataout  & \request_sw~dataout [2], GLOBAL(\clk~dataout ), , , , , )
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(\reset~dataout ),
+	.datad(\request_sw~dataout [2]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(req_meta[2]),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \req_meta[2] .clock_enable_mode = "false";
+defparam \req_meta[2] .lut_mask = "0f00";
+defparam \req_meta[2] .operation_mode = "normal";
+defparam \req_meta[2] .output_mode = "reg_only";
+defparam \req_meta[2] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC2_D31
+flex10ke_lcell \req_sync[2] (
+// Equation(s):
+// req_sync[2] = DFFEA(!\reset~dataout  & req_meta[2], GLOBAL(\clk~dataout ), , , , , )
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(\reset~dataout ),
+	.datad(req_meta[2]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(req_sync[2]),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \req_sync[2] .clock_enable_mode = "false";
+defparam \req_sync[2] .lut_mask = "0f00";
+defparam \req_sync[2] .operation_mode = "normal";
+defparam \req_sync[2] .output_mode = "reg_only";
+defparam \req_sync[2] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC4_D31
+flex10ke_lcell \req_prev[2] (
+// Equation(s):
+// req_prev[2] = DFFEA(!\reset~dataout  & req_sync[2], GLOBAL(\clk~dataout ), , , , , )
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(\reset~dataout ),
+	.datad(req_sync[2]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(req_prev[2]),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \req_prev[2] .clock_enable_mode = "false";
+defparam \req_prev[2] .lut_mask = "0f00";
+defparam \req_prev[2] .operation_mode = "normal";
+defparam \req_prev[2] .output_mode = "reg_only";
+defparam \req_prev[2] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at PIN_54
+flex10ke_io \request_sw[1]~I (
+	.datain(gnd),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(\request_sw~dataout [1]),
+	.padio(request_sw[1]));
+// synopsys translate_off
+defparam \request_sw[1]~I .feedback_mode = "from_pin";
+defparam \request_sw[1]~I .operation_mode = "input";
+defparam \request_sw[1]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at LC2_D34
+flex10ke_lcell \req_meta[1] (
+// Equation(s):
+// req_meta[1] = DFFEA(!\reset~dataout  & \request_sw~dataout [1], GLOBAL(\clk~dataout ), , , , , )
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(\reset~dataout ),
+	.datad(\request_sw~dataout [1]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(req_meta[1]),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \req_meta[1] .clock_enable_mode = "false";
+defparam \req_meta[1] .lut_mask = "0f00";
+defparam \req_meta[1] .operation_mode = "normal";
+defparam \req_meta[1] .output_mode = "reg_only";
+defparam \req_meta[1] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC3_D30
+flex10ke_lcell \req_sync[1] (
+// Equation(s):
+// req_sync[1] = DFFEA(!\reset~dataout  & req_meta[1], GLOBAL(\clk~dataout ), , , , , )
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(\reset~dataout ),
+	.datad(req_meta[1]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(req_sync[1]),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \req_sync[1] .clock_enable_mode = "false";
+defparam \req_sync[1] .lut_mask = "0f00";
+defparam \req_sync[1] .operation_mode = "normal";
+defparam \req_sync[1] .output_mode = "reg_only";
+defparam \req_sync[1] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC4_D30
+flex10ke_lcell \req_prev[1] (
+// Equation(s):
+// req_prev[1] = DFFEA(!\reset~dataout  & req_sync[1], GLOBAL(\clk~dataout ), , , , , )
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(\reset~dataout ),
+	.datad(req_sync[1]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(req_prev[1]),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \req_prev[1] .clock_enable_mode = "false";
+defparam \req_prev[1] .lut_mask = "0f00";
+defparam \req_prev[1] .operation_mode = "normal";
+defparam \req_prev[1] .output_mode = "reg_only";
+defparam \req_prev[1] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC1_D29
+flex10ke_lcell \Decoder2~34 (
+// Equation(s):
+// \Decoder2~34_combout  = floor[0] # floor[1]
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(floor[0]),
+	.datad(floor[1]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Decoder2~34_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Decoder2~34 .clock_enable_mode = "false";
+defparam \Decoder2~34 .lut_mask = "fff0";
+defparam \Decoder2~34 .operation_mode = "normal";
+defparam \Decoder2~34 .output_mode = "comb_only";
+defparam \Decoder2~34 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC1_D33
+flex10ke_lcell \Mux2~14 (
+// Equation(s):
+// \Mux2~14_combout  = floor[1] & (\pending_d~1_combout  # floor[0]) # !floor[1] & \pending_d~3_combout  & (!floor[0])
+
+	.dataa(\pending_d~3_combout ),
+	.datab(floor[1]),
+	.datac(\pending_d~1_combout ),
+	.datad(floor[0]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Mux2~14_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Mux2~14 .clock_enable_mode = "false";
+defparam \Mux2~14 .lut_mask = "cce2";
+defparam \Mux2~14 .operation_mode = "normal";
+defparam \Mux2~14 .output_mode = "comb_only";
+defparam \Mux2~14 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at PIN_56
+flex10ke_io \request_sw[0]~I (
+	.datain(gnd),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(\request_sw~dataout [0]),
+	.padio(request_sw[0]));
+// synopsys translate_off
+defparam \request_sw[0]~I .feedback_mode = "from_pin";
+defparam \request_sw[0]~I .operation_mode = "input";
+defparam \request_sw[0]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at LC1_D34
+flex10ke_lcell \req_meta[0] (
+// Equation(s):
+// req_meta[0] = DFFEA(!\reset~dataout  & \request_sw~dataout [0], GLOBAL(\clk~dataout ), , , , , )
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(\reset~dataout ),
+	.datad(\request_sw~dataout [0]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(req_meta[0]),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \req_meta[0] .clock_enable_mode = "false";
+defparam \req_meta[0] .lut_mask = "0f00";
+defparam \req_meta[0] .operation_mode = "normal";
+defparam \req_meta[0] .output_mode = "reg_only";
+defparam \req_meta[0] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC2_D24
+flex10ke_lcell \req_sync[0] (
+// Equation(s):
+// req_sync[0] = DFFEA(!\reset~dataout  & req_meta[0], GLOBAL(\clk~dataout ), , , , , )
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(\reset~dataout ),
+	.datad(req_meta[0]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(req_sync[0]),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \req_sync[0] .clock_enable_mode = "false";
+defparam \req_sync[0] .lut_mask = "0f00";
+defparam \req_sync[0] .operation_mode = "normal";
+defparam \req_sync[0] .output_mode = "reg_only";
+defparam \req_sync[0] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC7_D24
+flex10ke_lcell \req_prev[0] (
+// Equation(s):
+// req_prev[0] = DFFEA(!\reset~dataout  & req_sync[0], GLOBAL(\clk~dataout ), , , , , )
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(\reset~dataout ),
+	.datad(req_sync[0]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(req_prev[0]),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \req_prev[0] .clock_enable_mode = "false";
+defparam \req_prev[0] .lut_mask = "0f00";
+defparam \req_prev[0] .operation_mode = "normal";
+defparam \req_prev[0] .output_mode = "reg_only";
+defparam \req_prev[0] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC1_D36
+flex10ke_lcell \pending~1628 (
+// Equation(s):
+// \pending~1628_combout  = \state.DOWN~regout  & (!\Decoder2~32_combout  # !\state~1373_combout ) # !\state~1390_combout 
+
+	.dataa(\state~1390_combout ),
+	.datab(\state~1373_combout ),
+	.datac(\Decoder2~32_combout ),
+	.datad(\state.DOWN~regout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\pending~1628_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \pending~1628 .clock_enable_mode = "false";
+defparam \pending~1628 .lut_mask = "7f55";
+defparam \pending~1628 .operation_mode = "normal";
+defparam \pending~1628 .output_mode = "comb_only";
+defparam \pending~1628 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC7_D33
+flex10ke_lcell \Mux0~58 (
+// Equation(s):
+// \Mux0~58_combout  = floor[0] & (\pending_d~1_combout  # floor[1]) # !floor[0] & \pending_d~0_combout  & (!floor[1])
+
+	.dataa(\pending_d~0_combout ),
+	.datab(floor[0]),
+	.datac(\pending_d~1_combout ),
+	.datad(floor[1]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Mux0~58_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Mux0~58 .clock_enable_mode = "false";
+defparam \Mux0~58 .lut_mask = "cce2";
+defparam \Mux0~58 .operation_mode = "normal";
+defparam \Mux0~58 .output_mode = "comb_only";
+defparam \Mux0~58 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC2_D33
+flex10ke_lcell \Mux0~59 (
+// Equation(s):
+// \Mux0~59_combout  = \Mux0~58_combout  & (\pending_d~3_combout  # !floor[1]) # !\Mux0~58_combout  & (floor[1] & \pending_d~2_combout )
+
+	.dataa(\pending_d~3_combout ),
+	.datab(\Mux0~58_combout ),
+	.datac(floor[1]),
+	.datad(\pending_d~2_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Mux0~59_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Mux0~59 .clock_enable_mode = "false";
+defparam \Mux0~59 .lut_mask = "bc8c";
+defparam \Mux0~59 .operation_mode = "normal";
+defparam \Mux0~59 .output_mode = "comb_only";
+defparam \Mux0~59 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC3_D35
+flex10ke_lcell \state~1385 (
+// Equation(s):
+// \state~1385_combout  = !\Equal0~340_combout  & !\reset~dataout 
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(\Equal0~340_combout ),
+	.datad(\reset~dataout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\state~1385_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \state~1385 .clock_enable_mode = "false";
+defparam \state~1385 .lut_mask = "000f";
+defparam \state~1385 .operation_mode = "normal";
+defparam \state~1385 .output_mode = "comb_only";
+defparam \state~1385 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC2_C32
+flex10ke_lcell \count_rtl_0|wysi_counter|counter_cell[9] (
+// Equation(s):
+// \count_rtl_0|wysi_counter|q [9] = DFFEA((\count_rtl_0|wysi_counter|q [9] $ \count_rtl_0|wysi_counter|counter_cell[8]~COUT ) & \state~1385_combout , GLOBAL(\clk~dataout ), , , , , )
+// \count_rtl_0|wysi_counter|counter_cell[9]~COUT  = CARRY(\count_rtl_0|wysi_counter|q [9] & (\count_rtl_0|wysi_counter|counter_cell[8]~COUT ))
+
+	.dataa(vcc),
+	.datab(\state~1385_combout ),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(\count_rtl_0|wysi_counter|counter_cell[8]~COUT ),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(\count_rtl_0|wysi_counter|q [9]),
+	.cout(\count_rtl_0|wysi_counter|counter_cell[9]~COUT ),
+	.cascout());
+// synopsys translate_off
+defparam \count_rtl_0|wysi_counter|counter_cell[9] .cin_used = "true";
+defparam \count_rtl_0|wysi_counter|counter_cell[9] .clock_enable_mode = "false";
+defparam \count_rtl_0|wysi_counter|counter_cell[9] .lut_mask = "3ca0";
+defparam \count_rtl_0|wysi_counter|counter_cell[9] .operation_mode = "clrb_cntr";
+defparam \count_rtl_0|wysi_counter|counter_cell[9] .output_mode = "reg_only";
+defparam \count_rtl_0|wysi_counter|counter_cell[9] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC3_C32
+flex10ke_lcell \count_rtl_0|wysi_counter|counter_cell[10] (
+// Equation(s):
+// \count_rtl_0|wysi_counter|q [10] = DFFEA((\count_rtl_0|wysi_counter|q [10] $ \count_rtl_0|wysi_counter|counter_cell[9]~COUT ) & \state~1385_combout , GLOBAL(\clk~dataout ), , , , , )
+// \count_rtl_0|wysi_counter|counter_cell[10]~COUT  = CARRY(\count_rtl_0|wysi_counter|q [10] & (\count_rtl_0|wysi_counter|counter_cell[9]~COUT ))
+
+	.dataa(vcc),
+	.datab(\state~1385_combout ),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(\count_rtl_0|wysi_counter|counter_cell[9]~COUT ),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(\count_rtl_0|wysi_counter|q [10]),
+	.cout(\count_rtl_0|wysi_counter|counter_cell[10]~COUT ),
+	.cascout());
+// synopsys translate_off
+defparam \count_rtl_0|wysi_counter|counter_cell[10] .cin_used = "true";
+defparam \count_rtl_0|wysi_counter|counter_cell[10] .clock_enable_mode = "false";
+defparam \count_rtl_0|wysi_counter|counter_cell[10] .lut_mask = "3ca0";
+defparam \count_rtl_0|wysi_counter|counter_cell[10] .operation_mode = "clrb_cntr";
+defparam \count_rtl_0|wysi_counter|counter_cell[10] .output_mode = "reg_only";
+defparam \count_rtl_0|wysi_counter|counter_cell[10] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC4_C32
+flex10ke_lcell \count_rtl_0|wysi_counter|counter_cell[11] (
+// Equation(s):
+// \count_rtl_0|wysi_counter|q [11] = DFFEA((\count_rtl_0|wysi_counter|q [11] $ \count_rtl_0|wysi_counter|counter_cell[10]~COUT ) & \state~1385_combout , GLOBAL(\clk~dataout ), , , , , )
+// \count_rtl_0|wysi_counter|counter_cell[11]~COUT  = CARRY(\count_rtl_0|wysi_counter|q [11] & (\count_rtl_0|wysi_counter|counter_cell[10]~COUT ))
+
+	.dataa(vcc),
+	.datab(\state~1385_combout ),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(\count_rtl_0|wysi_counter|counter_cell[10]~COUT ),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(\count_rtl_0|wysi_counter|q [11]),
+	.cout(\count_rtl_0|wysi_counter|counter_cell[11]~COUT ),
+	.cascout());
+// synopsys translate_off
+defparam \count_rtl_0|wysi_counter|counter_cell[11] .cin_used = "true";
+defparam \count_rtl_0|wysi_counter|counter_cell[11] .clock_enable_mode = "false";
+defparam \count_rtl_0|wysi_counter|counter_cell[11] .lut_mask = "3ca0";
+defparam \count_rtl_0|wysi_counter|counter_cell[11] .operation_mode = "clrb_cntr";
+defparam \count_rtl_0|wysi_counter|counter_cell[11] .output_mode = "reg_only";
+defparam \count_rtl_0|wysi_counter|counter_cell[11] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC6_C32
+flex10ke_lcell \count_rtl_0|wysi_counter|counter_cell[13] (
+// Equation(s):
+// \count_rtl_0|wysi_counter|q [13] = DFFEA((\count_rtl_0|wysi_counter|q [13] $ \count_rtl_0|wysi_counter|counter_cell[12]~COUT ) & \state~1385_combout , GLOBAL(\clk~dataout ), , , , , )
+// \count_rtl_0|wysi_counter|counter_cell[13]~COUT  = CARRY(\count_rtl_0|wysi_counter|q [13] & (\count_rtl_0|wysi_counter|counter_cell[12]~COUT ))
+
+	.dataa(vcc),
+	.datab(\state~1385_combout ),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(\count_rtl_0|wysi_counter|counter_cell[12]~COUT ),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(\count_rtl_0|wysi_counter|q [13]),
+	.cout(\count_rtl_0|wysi_counter|counter_cell[13]~COUT ),
+	.cascout());
+// synopsys translate_off
+defparam \count_rtl_0|wysi_counter|counter_cell[13] .cin_used = "true";
+defparam \count_rtl_0|wysi_counter|counter_cell[13] .clock_enable_mode = "false";
+defparam \count_rtl_0|wysi_counter|counter_cell[13] .lut_mask = "3ca0";
+defparam \count_rtl_0|wysi_counter|counter_cell[13] .operation_mode = "clrb_cntr";
+defparam \count_rtl_0|wysi_counter|counter_cell[13] .output_mode = "reg_only";
+defparam \count_rtl_0|wysi_counter|counter_cell[13] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC7_C32
+flex10ke_lcell \count_rtl_0|wysi_counter|counter_cell[14] (
+// Equation(s):
+// \count_rtl_0|wysi_counter|q [14] = DFFEA((\count_rtl_0|wysi_counter|q [14] $ \count_rtl_0|wysi_counter|counter_cell[13]~COUT ) & \state~1385_combout , GLOBAL(\clk~dataout ), , , , , )
+// \count_rtl_0|wysi_counter|counter_cell[14]~COUT  = CARRY(\count_rtl_0|wysi_counter|q [14] & (\count_rtl_0|wysi_counter|counter_cell[13]~COUT ))
+
+	.dataa(vcc),
+	.datab(\state~1385_combout ),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(\count_rtl_0|wysi_counter|counter_cell[13]~COUT ),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(\count_rtl_0|wysi_counter|q [14]),
+	.cout(\count_rtl_0|wysi_counter|counter_cell[14]~COUT ),
+	.cascout());
+// synopsys translate_off
+defparam \count_rtl_0|wysi_counter|counter_cell[14] .cin_used = "true";
+defparam \count_rtl_0|wysi_counter|counter_cell[14] .clock_enable_mode = "false";
+defparam \count_rtl_0|wysi_counter|counter_cell[14] .lut_mask = "3ca0";
+defparam \count_rtl_0|wysi_counter|counter_cell[14] .operation_mode = "clrb_cntr";
+defparam \count_rtl_0|wysi_counter|counter_cell[14] .output_mode = "reg_only";
+defparam \count_rtl_0|wysi_counter|counter_cell[14] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC8_C32
+flex10ke_lcell \count_rtl_0|wysi_counter|counter_cell[15] (
+// Equation(s):
+// \count_rtl_0|wysi_counter|q [15] = DFFEA((\count_rtl_0|wysi_counter|q [15] $ \count_rtl_0|wysi_counter|counter_cell[14]~COUT ) & \state~1385_combout , GLOBAL(\clk~dataout ), , , , , )
+// \count_rtl_0|wysi_counter|counter_cell[15]~COUT  = CARRY(\count_rtl_0|wysi_counter|q [15] & (\count_rtl_0|wysi_counter|counter_cell[14]~COUT ))
+
+	.dataa(vcc),
+	.datab(\state~1385_combout ),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(\count_rtl_0|wysi_counter|counter_cell[14]~COUT ),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(\count_rtl_0|wysi_counter|q [15]),
+	.cout(\count_rtl_0|wysi_counter|counter_cell[15]~COUT ),
+	.cascout());
+// synopsys translate_off
+defparam \count_rtl_0|wysi_counter|counter_cell[15] .cin_used = "true";
+defparam \count_rtl_0|wysi_counter|counter_cell[15] .clock_enable_mode = "false";
+defparam \count_rtl_0|wysi_counter|counter_cell[15] .lut_mask = "3ca0";
+defparam \count_rtl_0|wysi_counter|counter_cell[15] .operation_mode = "clrb_cntr";
+defparam \count_rtl_0|wysi_counter|counter_cell[15] .output_mode = "reg_only";
+defparam \count_rtl_0|wysi_counter|counter_cell[15] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC2_C35
+flex10ke_lcell \Equal0~357 (
+// Equation(s):
+// \Equal0~377  = !\count_rtl_0|wysi_counter|q [8] & !\count_rtl_0|wysi_counter|q [9] & !\count_rtl_0|wysi_counter|q [10] & !\count_rtl_0|wysi_counter|q [11]
+
+	.dataa(\count_rtl_0|wysi_counter|q [8]),
+	.datab(\count_rtl_0|wysi_counter|q [9]),
+	.datac(\count_rtl_0|wysi_counter|q [10]),
+	.datad(\count_rtl_0|wysi_counter|q [11]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Equal0~357_combout ),
+	.regout(),
+	.cout(),
+	.cascout(\Equal0~377 ));
+// synopsys translate_off
+defparam \Equal0~357 .clock_enable_mode = "false";
+defparam \Equal0~357 .lut_mask = "0001";
+defparam \Equal0~357 .operation_mode = "normal";
+defparam \Equal0~357 .output_mode = "none";
+defparam \Equal0~357 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC3_C35
+flex10ke_lcell \Equal0~363 (
+// Equation(s):
+// \Equal0~363_combout  = (\count_rtl_0|wysi_counter|q [12] & \count_rtl_0|wysi_counter|q [13] & \count_rtl_0|wysi_counter|q [14] & \count_rtl_0|wysi_counter|q [15]) & CASCADE(\Equal0~377 )
+
+	.dataa(\count_rtl_0|wysi_counter|q [12]),
+	.datab(\count_rtl_0|wysi_counter|q [13]),
+	.datac(\count_rtl_0|wysi_counter|q [14]),
+	.datad(\count_rtl_0|wysi_counter|q [15]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(\Equal0~377 ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Equal0~363_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Equal0~363 .clock_enable_mode = "false";
+defparam \Equal0~363 .lut_mask = "8000";
+defparam \Equal0~363 .operation_mode = "normal";
+defparam \Equal0~363 .output_mode = "comb_only";
+defparam \Equal0~363 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC2_C34
+flex10ke_lcell \count_rtl_0|wysi_counter|counter_cell[17] (
+// Equation(s):
+// \count_rtl_0|wysi_counter|q [17] = DFFEA((\count_rtl_0|wysi_counter|q [17] $ \count_rtl_0|wysi_counter|counter_cell[16]~COUT ) & \state~1385_combout , GLOBAL(\clk~dataout ), , , , , )
+// \count_rtl_0|wysi_counter|counter_cell[17]~COUT  = CARRY(\count_rtl_0|wysi_counter|q [17] & (\count_rtl_0|wysi_counter|counter_cell[16]~COUT ))
+
+	.dataa(vcc),
+	.datab(\state~1385_combout ),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(\count_rtl_0|wysi_counter|counter_cell[16]~COUT ),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(\count_rtl_0|wysi_counter|q [17]),
+	.cout(\count_rtl_0|wysi_counter|counter_cell[17]~COUT ),
+	.cascout());
+// synopsys translate_off
+defparam \count_rtl_0|wysi_counter|counter_cell[17] .cin_used = "true";
+defparam \count_rtl_0|wysi_counter|counter_cell[17] .clock_enable_mode = "false";
+defparam \count_rtl_0|wysi_counter|counter_cell[17] .lut_mask = "3ca0";
+defparam \count_rtl_0|wysi_counter|counter_cell[17] .operation_mode = "clrb_cntr";
+defparam \count_rtl_0|wysi_counter|counter_cell[17] .output_mode = "reg_only";
+defparam \count_rtl_0|wysi_counter|counter_cell[17] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC3_C34
+flex10ke_lcell \count_rtl_0|wysi_counter|counter_cell[18] (
+// Equation(s):
+// \count_rtl_0|wysi_counter|q [18] = DFFEA((\count_rtl_0|wysi_counter|q [18] $ \count_rtl_0|wysi_counter|counter_cell[17]~COUT ) & \state~1385_combout , GLOBAL(\clk~dataout ), , , , , )
+// \count_rtl_0|wysi_counter|counter_cell[18]~COUT  = CARRY(\count_rtl_0|wysi_counter|q [18] & (\count_rtl_0|wysi_counter|counter_cell[17]~COUT ))
+
+	.dataa(vcc),
+	.datab(\state~1385_combout ),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(\count_rtl_0|wysi_counter|counter_cell[17]~COUT ),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(\count_rtl_0|wysi_counter|q [18]),
+	.cout(\count_rtl_0|wysi_counter|counter_cell[18]~COUT ),
+	.cascout());
+// synopsys translate_off
+defparam \count_rtl_0|wysi_counter|counter_cell[18] .cin_used = "true";
+defparam \count_rtl_0|wysi_counter|counter_cell[18] .clock_enable_mode = "false";
+defparam \count_rtl_0|wysi_counter|counter_cell[18] .lut_mask = "3ca0";
+defparam \count_rtl_0|wysi_counter|counter_cell[18] .operation_mode = "clrb_cntr";
+defparam \count_rtl_0|wysi_counter|counter_cell[18] .output_mode = "reg_only";
+defparam \count_rtl_0|wysi_counter|counter_cell[18] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC4_C34
+flex10ke_lcell \count_rtl_0|wysi_counter|counter_cell[19] (
+// Equation(s):
+// \count_rtl_0|wysi_counter|q [19] = DFFEA((\count_rtl_0|wysi_counter|q [19] $ \count_rtl_0|wysi_counter|counter_cell[18]~COUT ) & \state~1385_combout , GLOBAL(\clk~dataout ), , , , , )
+// \count_rtl_0|wysi_counter|counter_cell[19]~COUT  = CARRY(\count_rtl_0|wysi_counter|q [19] & (\count_rtl_0|wysi_counter|counter_cell[18]~COUT ))
+
+	.dataa(vcc),
+	.datab(\state~1385_combout ),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(\count_rtl_0|wysi_counter|counter_cell[18]~COUT ),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(\count_rtl_0|wysi_counter|q [19]),
+	.cout(\count_rtl_0|wysi_counter|counter_cell[19]~COUT ),
+	.cascout());
+// synopsys translate_off
+defparam \count_rtl_0|wysi_counter|counter_cell[19] .cin_used = "true";
+defparam \count_rtl_0|wysi_counter|counter_cell[19] .clock_enable_mode = "false";
+defparam \count_rtl_0|wysi_counter|counter_cell[19] .lut_mask = "3ca0";
+defparam \count_rtl_0|wysi_counter|counter_cell[19] .operation_mode = "clrb_cntr";
+defparam \count_rtl_0|wysi_counter|counter_cell[19] .output_mode = "reg_only";
+defparam \count_rtl_0|wysi_counter|counter_cell[19] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC6_C34
+flex10ke_lcell \count_rtl_0|wysi_counter|counter_cell[21] (
+// Equation(s):
+// \count_rtl_0|wysi_counter|q [21] = DFFEA((\count_rtl_0|wysi_counter|q [21] $ \count_rtl_0|wysi_counter|counter_cell[20]~COUT ) & \state~1385_combout , GLOBAL(\clk~dataout ), , , , , )
+// \count_rtl_0|wysi_counter|counter_cell[21]~COUT  = CARRY(\count_rtl_0|wysi_counter|q [21] & (\count_rtl_0|wysi_counter|counter_cell[20]~COUT ))
+
+	.dataa(vcc),
+	.datab(\state~1385_combout ),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(\count_rtl_0|wysi_counter|counter_cell[20]~COUT ),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(\count_rtl_0|wysi_counter|q [21]),
+	.cout(\count_rtl_0|wysi_counter|counter_cell[21]~COUT ),
+	.cascout());
+// synopsys translate_off
+defparam \count_rtl_0|wysi_counter|counter_cell[21] .cin_used = "true";
+defparam \count_rtl_0|wysi_counter|counter_cell[21] .clock_enable_mode = "false";
+defparam \count_rtl_0|wysi_counter|counter_cell[21] .lut_mask = "3ca0";
+defparam \count_rtl_0|wysi_counter|counter_cell[21] .operation_mode = "clrb_cntr";
+defparam \count_rtl_0|wysi_counter|counter_cell[21] .output_mode = "reg_only";
+defparam \count_rtl_0|wysi_counter|counter_cell[21] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC7_C34
+flex10ke_lcell \count_rtl_0|wysi_counter|counter_cell[22] (
+// Equation(s):
+// \count_rtl_0|wysi_counter|q [22] = DFFEA((\count_rtl_0|wysi_counter|q [22] $ \count_rtl_0|wysi_counter|counter_cell[21]~COUT ) & \state~1385_combout , GLOBAL(\clk~dataout ), , , , , )
+// \count_rtl_0|wysi_counter|counter_cell[22]~COUT  = CARRY(\count_rtl_0|wysi_counter|q [22] & (\count_rtl_0|wysi_counter|counter_cell[21]~COUT ))
+
+	.dataa(vcc),
+	.datab(\state~1385_combout ),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(\count_rtl_0|wysi_counter|counter_cell[21]~COUT ),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(\count_rtl_0|wysi_counter|q [22]),
+	.cout(\count_rtl_0|wysi_counter|counter_cell[22]~COUT ),
+	.cascout());
+// synopsys translate_off
+defparam \count_rtl_0|wysi_counter|counter_cell[22] .cin_used = "true";
+defparam \count_rtl_0|wysi_counter|counter_cell[22] .clock_enable_mode = "false";
+defparam \count_rtl_0|wysi_counter|counter_cell[22] .lut_mask = "3ca0";
+defparam \count_rtl_0|wysi_counter|counter_cell[22] .operation_mode = "clrb_cntr";
+defparam \count_rtl_0|wysi_counter|counter_cell[22] .output_mode = "reg_only";
+defparam \count_rtl_0|wysi_counter|counter_cell[22] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC8_C34
+flex10ke_lcell \count_rtl_0|wysi_counter|counter_cell[23] (
+// Equation(s):
+// \count_rtl_0|wysi_counter|q [23] = DFFEA((\count_rtl_0|wysi_counter|q [23] $ \count_rtl_0|wysi_counter|counter_cell[22]~COUT ) & \state~1385_combout , GLOBAL(\clk~dataout ), , , , , )
+// \count_rtl_0|wysi_counter|counter_cell[23]~COUT  = CARRY(\count_rtl_0|wysi_counter|q [23] & (\count_rtl_0|wysi_counter|counter_cell[22]~COUT ))
+
+	.dataa(vcc),
+	.datab(\state~1385_combout ),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(\count_rtl_0|wysi_counter|counter_cell[22]~COUT ),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(\count_rtl_0|wysi_counter|q [23]),
+	.cout(\count_rtl_0|wysi_counter|counter_cell[23]~COUT ),
+	.cascout());
+// synopsys translate_off
+defparam \count_rtl_0|wysi_counter|counter_cell[23] .cin_used = "true";
+defparam \count_rtl_0|wysi_counter|counter_cell[23] .clock_enable_mode = "false";
+defparam \count_rtl_0|wysi_counter|counter_cell[23] .lut_mask = "3ca0";
+defparam \count_rtl_0|wysi_counter|counter_cell[23] .operation_mode = "clrb_cntr";
+defparam \count_rtl_0|wysi_counter|counter_cell[23] .output_mode = "reg_only";
+defparam \count_rtl_0|wysi_counter|counter_cell[23] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC6_C33
+flex10ke_lcell \Equal0~355 (
+// Equation(s):
+// \Equal0~374  = !\count_rtl_0|wysi_counter|q [16] & !\count_rtl_0|wysi_counter|q [18] & \count_rtl_0|wysi_counter|q [17] & \count_rtl_0|wysi_counter|q [19]
+
+	.dataa(\count_rtl_0|wysi_counter|q [16]),
+	.datab(\count_rtl_0|wysi_counter|q [18]),
+	.datac(\count_rtl_0|wysi_counter|q [17]),
+	.datad(\count_rtl_0|wysi_counter|q [19]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Equal0~355_combout ),
+	.regout(),
+	.cout(),
+	.cascout(\Equal0~374 ));
+// synopsys translate_off
+defparam \Equal0~355 .clock_enable_mode = "false";
+defparam \Equal0~355 .lut_mask = "1000";
+defparam \Equal0~355 .operation_mode = "normal";
+defparam \Equal0~355 .output_mode = "none";
+defparam \Equal0~355 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC7_C33
+flex10ke_lcell \Equal0~362 (
+// Equation(s):
+// \Equal0~362_combout  = (\count_rtl_0|wysi_counter|q [20] & \count_rtl_0|wysi_counter|q [21] & \count_rtl_0|wysi_counter|q [22] & \count_rtl_0|wysi_counter|q [23]) & CASCADE(\Equal0~374 )
+
+	.dataa(\count_rtl_0|wysi_counter|q [20]),
+	.datab(\count_rtl_0|wysi_counter|q [21]),
+	.datac(\count_rtl_0|wysi_counter|q [22]),
+	.datad(\count_rtl_0|wysi_counter|q [23]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(\Equal0~374 ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Equal0~362_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Equal0~362 .clock_enable_mode = "false";
+defparam \Equal0~362 .lut_mask = "8000";
+defparam \Equal0~362 .operation_mode = "normal";
+defparam \Equal0~362 .output_mode = "comb_only";
+defparam \Equal0~362 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC2_C36
+flex10ke_lcell \count_rtl_0|wysi_counter|counter_cell[25] (
+// Equation(s):
+// \count_rtl_0|wysi_counter|q [25] = DFFEA((\count_rtl_0|wysi_counter|q [25] $ \count_rtl_0|wysi_counter|counter_cell[24]~COUT ) & \state~1385_combout , GLOBAL(\clk~dataout ), , , , , )
+// \count_rtl_0|wysi_counter|counter_cell[25]~COUT  = CARRY(\count_rtl_0|wysi_counter|q [25] & (\count_rtl_0|wysi_counter|counter_cell[24]~COUT ))
+
+	.dataa(vcc),
+	.datab(\state~1385_combout ),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(\count_rtl_0|wysi_counter|counter_cell[24]~COUT ),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(\count_rtl_0|wysi_counter|q [25]),
+	.cout(\count_rtl_0|wysi_counter|counter_cell[25]~COUT ),
+	.cascout());
+// synopsys translate_off
+defparam \count_rtl_0|wysi_counter|counter_cell[25] .cin_used = "true";
+defparam \count_rtl_0|wysi_counter|counter_cell[25] .clock_enable_mode = "false";
+defparam \count_rtl_0|wysi_counter|counter_cell[25] .lut_mask = "3ca0";
+defparam \count_rtl_0|wysi_counter|counter_cell[25] .operation_mode = "clrb_cntr";
+defparam \count_rtl_0|wysi_counter|counter_cell[25] .output_mode = "reg_only";
+defparam \count_rtl_0|wysi_counter|counter_cell[25] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC3_C36
+flex10ke_lcell \count_rtl_0|wysi_counter|counter_cell[26] (
+// Equation(s):
+// \count_rtl_0|wysi_counter|q [26] = DFFEA((\count_rtl_0|wysi_counter|q [26] $ \count_rtl_0|wysi_counter|counter_cell[25]~COUT ) & \state~1385_combout , GLOBAL(\clk~dataout ), , , , , )
+// \count_rtl_0|wysi_counter|counter_cell[26]~COUT  = CARRY(\count_rtl_0|wysi_counter|q [26] & (\count_rtl_0|wysi_counter|counter_cell[25]~COUT ))
+
+	.dataa(vcc),
+	.datab(\state~1385_combout ),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(\count_rtl_0|wysi_counter|counter_cell[25]~COUT ),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(\count_rtl_0|wysi_counter|q [26]),
+	.cout(\count_rtl_0|wysi_counter|counter_cell[26]~COUT ),
+	.cascout());
+// synopsys translate_off
+defparam \count_rtl_0|wysi_counter|counter_cell[26] .cin_used = "true";
+defparam \count_rtl_0|wysi_counter|counter_cell[26] .clock_enable_mode = "false";
+defparam \count_rtl_0|wysi_counter|counter_cell[26] .lut_mask = "3ca0";
+defparam \count_rtl_0|wysi_counter|counter_cell[26] .operation_mode = "clrb_cntr";
+defparam \count_rtl_0|wysi_counter|counter_cell[26] .output_mode = "reg_only";
+defparam \count_rtl_0|wysi_counter|counter_cell[26] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC4_C36
+flex10ke_lcell \count_rtl_0|wysi_counter|counter_cell[27] (
+// Equation(s):
+// \count_rtl_0|wysi_counter|q [27] = DFFEA((\count_rtl_0|wysi_counter|q [27] $ \count_rtl_0|wysi_counter|counter_cell[26]~COUT ) & \state~1385_combout , GLOBAL(\clk~dataout ), , , , , )
+// \count_rtl_0|wysi_counter|counter_cell[27]~COUT  = CARRY(\count_rtl_0|wysi_counter|q [27] & (\count_rtl_0|wysi_counter|counter_cell[26]~COUT ))
+
+	.dataa(vcc),
+	.datab(\state~1385_combout ),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(\count_rtl_0|wysi_counter|counter_cell[26]~COUT ),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(\count_rtl_0|wysi_counter|q [27]),
+	.cout(\count_rtl_0|wysi_counter|counter_cell[27]~COUT ),
+	.cascout());
+// synopsys translate_off
+defparam \count_rtl_0|wysi_counter|counter_cell[27] .cin_used = "true";
+defparam \count_rtl_0|wysi_counter|counter_cell[27] .clock_enable_mode = "false";
+defparam \count_rtl_0|wysi_counter|counter_cell[27] .lut_mask = "3ca0";
+defparam \count_rtl_0|wysi_counter|counter_cell[27] .operation_mode = "clrb_cntr";
+defparam \count_rtl_0|wysi_counter|counter_cell[27] .output_mode = "reg_only";
+defparam \count_rtl_0|wysi_counter|counter_cell[27] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC6_C36
+flex10ke_lcell \count_rtl_0|wysi_counter|counter_cell[29] (
+// Equation(s):
+// \count_rtl_0|wysi_counter|q [29] = DFFEA((\count_rtl_0|wysi_counter|q [29] $ \count_rtl_0|wysi_counter|counter_cell[28]~COUT ) & \state~1385_combout , GLOBAL(\clk~dataout ), , , , , )
+// \count_rtl_0|wysi_counter|counter_cell[29]~COUT  = CARRY(\count_rtl_0|wysi_counter|q [29] & (\count_rtl_0|wysi_counter|counter_cell[28]~COUT ))
+
+	.dataa(vcc),
+	.datab(\state~1385_combout ),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(\count_rtl_0|wysi_counter|counter_cell[28]~COUT ),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(\count_rtl_0|wysi_counter|q [29]),
+	.cout(\count_rtl_0|wysi_counter|counter_cell[29]~COUT ),
+	.cascout());
+// synopsys translate_off
+defparam \count_rtl_0|wysi_counter|counter_cell[29] .cin_used = "true";
+defparam \count_rtl_0|wysi_counter|counter_cell[29] .clock_enable_mode = "false";
+defparam \count_rtl_0|wysi_counter|counter_cell[29] .lut_mask = "3ca0";
+defparam \count_rtl_0|wysi_counter|counter_cell[29] .operation_mode = "clrb_cntr";
+defparam \count_rtl_0|wysi_counter|counter_cell[29] .output_mode = "reg_only";
+defparam \count_rtl_0|wysi_counter|counter_cell[29] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC7_C36
+flex10ke_lcell \count_rtl_0|wysi_counter|counter_cell[30] (
+// Equation(s):
+// \count_rtl_0|wysi_counter|q [30] = DFFEA((\count_rtl_0|wysi_counter|q [30] $ \count_rtl_0|wysi_counter|counter_cell[29]~COUT ) & \state~1385_combout , GLOBAL(\clk~dataout ), , , , , )
+// \count_rtl_0|wysi_counter|counter_cell[30]~COUT  = CARRY(\count_rtl_0|wysi_counter|q [30] & (\count_rtl_0|wysi_counter|counter_cell[29]~COUT ))
+
+	.dataa(vcc),
+	.datab(\state~1385_combout ),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(\count_rtl_0|wysi_counter|counter_cell[29]~COUT ),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(\count_rtl_0|wysi_counter|q [30]),
+	.cout(\count_rtl_0|wysi_counter|counter_cell[30]~COUT ),
+	.cascout());
+// synopsys translate_off
+defparam \count_rtl_0|wysi_counter|counter_cell[30] .cin_used = "true";
+defparam \count_rtl_0|wysi_counter|counter_cell[30] .clock_enable_mode = "false";
+defparam \count_rtl_0|wysi_counter|counter_cell[30] .lut_mask = "3ca0";
+defparam \count_rtl_0|wysi_counter|counter_cell[30] .operation_mode = "clrb_cntr";
+defparam \count_rtl_0|wysi_counter|counter_cell[30] .output_mode = "reg_only";
+defparam \count_rtl_0|wysi_counter|counter_cell[30] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC8_C36
+flex10ke_lcell \count_rtl_0|wysi_counter|counter_cell[31] (
+// Equation(s):
+// \count_rtl_0|wysi_counter|q [31] = DFFEA((\count_rtl_0|wysi_counter|q [31] $ \count_rtl_0|wysi_counter|counter_cell[30]~COUT ) & \state~1385_combout , GLOBAL(\clk~dataout ), , , , , )
+
+	.dataa(vcc),
+	.datab(\state~1385_combout ),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(\count_rtl_0|wysi_counter|counter_cell[30]~COUT ),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(\count_rtl_0|wysi_counter|q [31]),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \count_rtl_0|wysi_counter|counter_cell[31] .cin_used = "true";
+defparam \count_rtl_0|wysi_counter|counter_cell[31] .clock_enable_mode = "false";
+defparam \count_rtl_0|wysi_counter|counter_cell[31] .lut_mask = "3c3c";
+defparam \count_rtl_0|wysi_counter|counter_cell[31] .operation_mode = "clrb_cntr";
+defparam \count_rtl_0|wysi_counter|counter_cell[31] .output_mode = "reg_only";
+defparam \count_rtl_0|wysi_counter|counter_cell[31] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC6_C35
+flex10ke_lcell \Equal0~353 (
+// Equation(s):
+// \Equal0~371  = !\count_rtl_0|wysi_counter|q [24] & !\count_rtl_0|wysi_counter|q [26] & !\count_rtl_0|wysi_counter|q [27] & \count_rtl_0|wysi_counter|q [25]
+
+	.dataa(\count_rtl_0|wysi_counter|q [24]),
+	.datab(\count_rtl_0|wysi_counter|q [26]),
+	.datac(\count_rtl_0|wysi_counter|q [27]),
+	.datad(\count_rtl_0|wysi_counter|q [25]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Equal0~353_combout ),
+	.regout(),
+	.cout(),
+	.cascout(\Equal0~371 ));
+// synopsys translate_off
+defparam \Equal0~353 .clock_enable_mode = "false";
+defparam \Equal0~353 .lut_mask = "0100";
+defparam \Equal0~353 .operation_mode = "normal";
+defparam \Equal0~353 .output_mode = "none";
+defparam \Equal0~353 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC7_C35
+flex10ke_lcell \Equal0~361 (
+// Equation(s):
+// \Equal0~361_combout  = (!\count_rtl_0|wysi_counter|q [28] & !\count_rtl_0|wysi_counter|q [29] & !\count_rtl_0|wysi_counter|q [30] & !\count_rtl_0|wysi_counter|q [31]) & CASCADE(\Equal0~371 )
+
+	.dataa(\count_rtl_0|wysi_counter|q [28]),
+	.datab(\count_rtl_0|wysi_counter|q [29]),
+	.datac(\count_rtl_0|wysi_counter|q [30]),
+	.datad(\count_rtl_0|wysi_counter|q [31]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(\Equal0~371 ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Equal0~361_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Equal0~361 .clock_enable_mode = "false";
+defparam \Equal0~361 .lut_mask = "0001";
+defparam \Equal0~361 .operation_mode = "normal";
+defparam \Equal0~361 .output_mode = "comb_only";
+defparam \Equal0~361 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC8_C35
+flex10ke_lcell \Equal0~340 (
+// Equation(s):
+// \Equal0~340_combout  = \Equal0~364_combout  & \Equal0~363_combout  & \Equal0~362_combout  & \Equal0~361_combout 
+
+	.dataa(\Equal0~364_combout ),
+	.datab(\Equal0~363_combout ),
+	.datac(\Equal0~362_combout ),
+	.datad(\Equal0~361_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Equal0~340_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Equal0~340 .clock_enable_mode = "false";
+defparam \Equal0~340 .lut_mask = "8000";
+defparam \Equal0~340 .operation_mode = "normal";
+defparam \Equal0~340 .output_mode = "comb_only";
+defparam \Equal0~340 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC2_D35
+flex10ke_lcell \state~1371 (
+// Equation(s):
+// \state~1371_combout  = !\reset~dataout  & \Equal0~340_combout 
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(\reset~dataout ),
+	.datad(\Equal0~340_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\state~1371_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \state~1371 .clock_enable_mode = "false";
+defparam \state~1371 .lut_mask = "0f00";
+defparam \state~1371 .operation_mode = "normal";
+defparam \state~1371 .output_mode = "comb_only";
+defparam \state~1371 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC6_D25
+flex10ke_lcell \door_elapsed~455 (
+// Equation(s):
+// \door_elapsed~455_combout  = !\Mux0~59_combout  & !\reset~dataout  & \door_elapsed~regout 
+
+	.dataa(vcc),
+	.datab(\Mux0~59_combout ),
+	.datac(\reset~dataout ),
+	.datad(\door_elapsed~regout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\door_elapsed~455_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \door_elapsed~455 .clock_enable_mode = "false";
+defparam \door_elapsed~455 .lut_mask = "0300";
+defparam \door_elapsed~455 .operation_mode = "normal";
+defparam \door_elapsed~455 .output_mode = "comb_only";
+defparam \door_elapsed~455 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC3_D25
+flex10ke_lcell \door_elapsed~457 (
+// Equation(s):
+// \door_elapsed~467  = !\door_elapsed~456_combout  & (\state~1373_combout  # !\state.DOWN~regout  # !\door_elapsed~455_combout )
+
+	.dataa(\door_elapsed~456_combout ),
+	.datab(\door_elapsed~455_combout ),
+	.datac(\state.DOWN~regout ),
+	.datad(\state~1373_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\door_elapsed~457_combout ),
+	.regout(),
+	.cout(),
+	.cascout(\door_elapsed~467 ));
+// synopsys translate_off
+defparam \door_elapsed~457 .clock_enable_mode = "false";
+defparam \door_elapsed~457 .lut_mask = "5515";
+defparam \door_elapsed~457 .operation_mode = "normal";
+defparam \door_elapsed~457 .output_mode = "none";
+defparam \door_elapsed~457 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC4_D25
+flex10ke_lcell \door_elapsed~461 (
+// Equation(s):
+// \door_elapsed~461_combout  = (!\door_elapsed~458_combout  & (\door_elapsed~regout  # !\state~1371_combout  # !\state.DOOR~regout )) & CASCADE(\door_elapsed~467 )
+
+	.dataa(\door_elapsed~458_combout ),
+	.datab(\state.DOOR~regout ),
+	.datac(\state~1371_combout ),
+	.datad(\door_elapsed~regout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(\door_elapsed~467 ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\door_elapsed~461_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \door_elapsed~461 .clock_enable_mode = "false";
+defparam \door_elapsed~461 .lut_mask = "5515";
+defparam \door_elapsed~461 .operation_mode = "normal";
+defparam \door_elapsed~461 .output_mode = "comb_only";
+defparam \door_elapsed~461 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC5_D25
+flex10ke_lcell door_elapsed(
+// Equation(s):
+// \door_elapsed~regout  = DFFEA(!\door_elapsed~461_combout , GLOBAL(\clk~dataout ), , , , , )
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(vcc),
+	.datad(\door_elapsed~461_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(\door_elapsed~regout ),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam door_elapsed.clock_enable_mode = "false";
+defparam door_elapsed.lut_mask = "00ff";
+defparam door_elapsed.operation_mode = "normal";
+defparam door_elapsed.output_mode = "reg_only";
+defparam door_elapsed.packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC1_D25
+flex10ke_lcell \state~1375 (
+// Equation(s):
+// \state~1375_combout  = !\reset~dataout  & \state.DOOR~regout  & (!\Equal0~340_combout  # !\door_elapsed~regout )
+
+	.dataa(\reset~dataout ),
+	.datab(\door_elapsed~regout ),
+	.datac(\Equal0~340_combout ),
+	.datad(\state.DOOR~regout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\state~1375_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \state~1375 .clock_enable_mode = "false";
+defparam \state~1375 .lut_mask = "1500";
+defparam \state~1375 .operation_mode = "normal";
+defparam \state~1375 .output_mode = "comb_only";
+defparam \state~1375 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC8_D33
+flex10ke_lcell \Mux1~14 (
+// Equation(s):
+// \Mux1~14_combout  = floor[0] & (\pending_d~2_combout  # floor[1]) # !floor[0] & \pending_d~1_combout  & (!floor[1])
+
+	.dataa(\pending_d~1_combout ),
+	.datab(floor[0]),
+	.datac(\pending_d~2_combout ),
+	.datad(floor[1]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Mux1~14_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Mux1~14 .clock_enable_mode = "false";
+defparam \Mux1~14 .lut_mask = "cce2";
+defparam \Mux1~14 .operation_mode = "normal";
+defparam \Mux1~14 .output_mode = "comb_only";
+defparam \Mux1~14 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at PIN_125
+flex10ke_io \request_sw[3]~I (
+	.datain(gnd),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(\request_sw~dataout [3]),
+	.padio(request_sw[3]));
+// synopsys translate_off
+defparam \request_sw[3]~I .feedback_mode = "from_pin";
+defparam \request_sw[3]~I .operation_mode = "input";
+defparam \request_sw[3]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at LC6_D34
+flex10ke_lcell \req_meta[3] (
+// Equation(s):
+// req_meta[3] = DFFEA(!\reset~dataout  & \request_sw~dataout [3], GLOBAL(\clk~dataout ), , , , , )
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(\reset~dataout ),
+	.datad(\request_sw~dataout [3]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(req_meta[3]),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \req_meta[3] .clock_enable_mode = "false";
+defparam \req_meta[3] .lut_mask = "0f00";
+defparam \req_meta[3] .operation_mode = "normal";
+defparam \req_meta[3] .output_mode = "reg_only";
+defparam \req_meta[3] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC3_D34
+flex10ke_lcell \req_sync[3] (
+// Equation(s):
+// req_sync[3] = DFFEA(!\reset~dataout  & req_meta[3], GLOBAL(\clk~dataout ), , , , , )
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(\reset~dataout ),
+	.datad(req_meta[3]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(req_sync[3]),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \req_sync[3] .clock_enable_mode = "false";
+defparam \req_sync[3] .lut_mask = "0f00";
+defparam \req_sync[3] .operation_mode = "normal";
+defparam \req_sync[3] .output_mode = "reg_only";
+defparam \req_sync[3] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC4_D34
+flex10ke_lcell \req_prev[3] (
+// Equation(s):
+// req_prev[3] = DFFEA(!\reset~dataout  & req_sync[3], GLOBAL(\clk~dataout ), , , , , )
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(\reset~dataout ),
+	.datad(req_sync[3]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(req_prev[3]),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \req_prev[3] .clock_enable_mode = "false";
+defparam \req_prev[3] .lut_mask = "0f00";
+defparam \req_prev[3] .operation_mode = "normal";
+defparam \req_prev[3] .output_mode = "reg_only";
+defparam \req_prev[3] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC6_D32
+flex10ke_lcell \below~56 (
+// Equation(s):
+// \below~56_combout  = \LessThan6~22_combout  & (\pending_d~0_combout  & \Decoder2~34_combout ) # !\LessThan6~22_combout  & (\pending_d~2_combout  # \pending_d~0_combout  & \Decoder2~34_combout )
+
+	.dataa(\LessThan6~22_combout ),
+	.datab(\pending_d~2_combout ),
+	.datac(\pending_d~0_combout ),
+	.datad(\Decoder2~34_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\below~56_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \below~56 .clock_enable_mode = "false";
+defparam \below~56 .lut_mask = "f444";
+defparam \below~56 .operation_mode = "normal";
+defparam \below~56 .output_mode = "comb_only";
+defparam \below~56 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC5_D32
+flex10ke_lcell \below~57 (
+// Equation(s):
+// \below~57_combout  = \below~56_combout  # \pending_d~1_combout  & floor[1]
+
+	.dataa(vcc),
+	.datab(\pending_d~1_combout ),
+	.datac(floor[1]),
+	.datad(\below~56_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\below~57_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \below~57 .clock_enable_mode = "false";
+defparam \below~57 .lut_mask = "ffc0";
+defparam \below~57 .operation_mode = "normal";
+defparam \below~57 .output_mode = "comb_only";
+defparam \below~57 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC8_D27
+flex10ke_lcell \state~1367 (
+// Equation(s):
+// \state~1367_combout  = !\above~55_combout  & !\state.IDLE~regout  & (floor[1] # !\pending_d~2_combout )
+
+	.dataa(\above~55_combout ),
+	.datab(\state.IDLE~regout ),
+	.datac(\pending_d~2_combout ),
+	.datad(floor[1]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\state~1367_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \state~1367 .clock_enable_mode = "false";
+defparam \state~1367 .lut_mask = "1101";
+defparam \state~1367 .operation_mode = "normal";
+defparam \state~1367 .output_mode = "comb_only";
+defparam \state~1367 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC5_D27
+flex10ke_lcell \state~1383 (
+// Equation(s):
+// \state~1383_combout  = \state~1367_combout  # !\always1~8_combout  & \Equal0~340_combout  & \state.UP~regout 
+
+	.dataa(\always1~8_combout ),
+	.datab(\Equal0~340_combout ),
+	.datac(\state.UP~regout ),
+	.datad(\state~1367_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\state~1383_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \state~1383 .clock_enable_mode = "false";
+defparam \state~1383 .lut_mask = "ff40";
+defparam \state~1383 .operation_mode = "normal";
+defparam \state~1383 .output_mode = "comb_only";
+defparam \state~1383 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC2_D25
+flex10ke_lcell \state~1363 (
+// Equation(s):
+// \state~1363_combout  = \door_elapsed~regout  & \state.DOOR~regout 
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(\door_elapsed~regout ),
+	.datad(\state.DOOR~regout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\state~1363_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \state~1363 .clock_enable_mode = "false";
+defparam \state~1363 .lut_mask = "f000";
+defparam \state~1363 .operation_mode = "normal";
+defparam \state~1363 .output_mode = "comb_only";
+defparam \state~1363 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC4_D27
+flex10ke_lcell \state_d.IDLE~47 (
+// Equation(s):
+// \state_d.IDLE~47_combout  = !\above~55_combout  & \state~1363_combout  & (floor[1] # !\pending_d~2_combout )
+
+	.dataa(\above~55_combout ),
+	.datab(\pending_d~2_combout ),
+	.datac(floor[1]),
+	.datad(\state~1363_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\state_d.IDLE~47_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \state_d.IDLE~47 .clock_enable_mode = "false";
+defparam \state_d.IDLE~47 .lut_mask = "5100";
+defparam \state_d.IDLE~47 .operation_mode = "normal";
+defparam \state_d.IDLE~47 .output_mode = "comb_only";
+defparam \state_d.IDLE~47 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC4_C35
+flex10ke_lcell \state_d.IDLE~46 (
+// Equation(s):
+// \state_d.IDLE~46_combout  = \Equal0~340_combout  & \state.DOWN~regout 
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(\Equal0~340_combout ),
+	.datad(\state.DOWN~regout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\state_d.IDLE~46_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \state_d.IDLE~46 .clock_enable_mode = "false";
+defparam \state_d.IDLE~46 .lut_mask = "f000";
+defparam \state_d.IDLE~46 .operation_mode = "normal";
+defparam \state_d.IDLE~46 .output_mode = "comb_only";
+defparam \state_d.IDLE~46 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC5_D36
+flex10ke_lcell \state_d.IDLE~48 (
+// Equation(s):
+// \state_d.IDLE~48_combout  = !\always1~9_combout  & !\above~56_combout  & !\Mux0~59_combout  & \state_d.IDLE~46_combout 
+
+	.dataa(\always1~9_combout ),
+	.datab(\above~56_combout ),
+	.datac(\Mux0~59_combout ),
+	.datad(\state_d.IDLE~46_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\state_d.IDLE~48_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \state_d.IDLE~48 .clock_enable_mode = "false";
+defparam \state_d.IDLE~48 .lut_mask = "0100";
+defparam \state_d.IDLE~48 .operation_mode = "normal";
+defparam \state_d.IDLE~48 .output_mode = "comb_only";
+defparam \state_d.IDLE~48 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC6_D36
+flex10ke_lcell \state~1381 (
+// Equation(s):
+// \state~1381_combout  = \reset~dataout  # \state_d.IDLE~48_combout  # !\state.IDLE~regout  & !\Equal0~340_combout 
+
+	.dataa(\state.IDLE~regout ),
+	.datab(\Equal0~340_combout ),
+	.datac(\reset~dataout ),
+	.datad(\state_d.IDLE~48_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\state~1381_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \state~1381 .clock_enable_mode = "false";
+defparam \state~1381 .lut_mask = "fff1";
+defparam \state~1381 .operation_mode = "normal";
+defparam \state~1381 .output_mode = "comb_only";
+defparam \state~1381 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC7_D36
+flex10ke_lcell \state~1382 (
+// Equation(s):
+// \state~1382_combout  = \state~1381_combout  # !\below~57_combout  & \Equal0~340_combout  & \state_d.IDLE~47_combout 
+
+	.dataa(\below~57_combout ),
+	.datab(\Equal0~340_combout ),
+	.datac(\state_d.IDLE~47_combout ),
+	.datad(\state~1381_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\state~1382_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \state~1382 .clock_enable_mode = "false";
+defparam \state~1382 .lut_mask = "ff40";
+defparam \state~1382 .operation_mode = "normal";
+defparam \state~1382 .output_mode = "comb_only";
+defparam \state~1382 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC4_D36
+flex10ke_lcell \state.IDLE (
+// Equation(s):
+// \state.IDLE~regout  = DFFEA(!\state~1382_combout  & (\Mux0~59_combout  # \below~57_combout  # !\state~1383_combout ), GLOBAL(\clk~dataout ), , , , , )
+
+	.dataa(\Mux0~59_combout ),
+	.datab(\below~57_combout ),
+	.datac(\state~1383_combout ),
+	.datad(\state~1382_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(\state.IDLE~regout ),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \state.IDLE .clock_enable_mode = "false";
+defparam \state.IDLE .lut_mask = "00ef";
+defparam \state.IDLE .operation_mode = "normal";
+defparam \state.IDLE .output_mode = "reg_only";
+defparam \state.IDLE .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC3_D23
+flex10ke_lcell \Decoder2~33 (
+// Equation(s):
+// \Decoder2~33_combout  = !floor[0] & floor[1]
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(floor[0]),
+	.datad(floor[1]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Decoder2~33_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Decoder2~33 .clock_enable_mode = "false";
+defparam \Decoder2~33 .lut_mask = "0f00";
+defparam \Decoder2~33 .operation_mode = "normal";
+defparam \Decoder2~33 .output_mode = "comb_only";
+defparam \Decoder2~33 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC7_D26
+flex10ke_lcell \pending~1645 (
+// Equation(s):
+// \pending~1645_combout  = \state.UP~regout  & (!\Decoder2~33_combout  # !\always1~8_combout  # !\Mux1~15_combout )
+
+	.dataa(\Mux1~15_combout ),
+	.datab(\always1~8_combout ),
+	.datac(\Decoder2~33_combout ),
+	.datad(\state.UP~regout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\pending~1645_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \pending~1645 .clock_enable_mode = "false";
+defparam \pending~1645 .lut_mask = "7f00";
+defparam \pending~1645 .operation_mode = "normal";
+defparam \pending~1645 .output_mode = "comb_only";
+defparam \pending~1645 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC1_D26
+flex10ke_lcell \pending~1646 (
+// Equation(s):
+// \pending~1646_combout  = \state.DOWN~regout  # \pending~1645_combout  # !\state.IDLE~regout 
+
+	.dataa(vcc),
+	.datab(\state.IDLE~regout ),
+	.datac(\state.DOWN~regout ),
+	.datad(\pending~1645_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\pending~1646_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \pending~1646 .clock_enable_mode = "false";
+defparam \pending~1646 .lut_mask = "fff3";
+defparam \pending~1646 .operation_mode = "normal";
+defparam \pending~1646 .output_mode = "comb_only";
+defparam \pending~1646 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC2_D29
+flex10ke_lcell \LessThan6~22 (
+// Equation(s):
+// \LessThan6~22_combout  = !floor[1] # !floor[0]
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(floor[0]),
+	.datad(floor[1]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\LessThan6~22_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \LessThan6~22 .clock_enable_mode = "false";
+defparam \LessThan6~22 .lut_mask = "0fff";
+defparam \LessThan6~22 .operation_mode = "normal";
+defparam \LessThan6~22 .output_mode = "comb_only";
+defparam \LessThan6~22 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC6_D35
+flex10ke_lcell \pending~1658 (
+// Equation(s):
+// \pending~1708  = !\state~1371_combout  # !\LessThan6~22_combout  # !\pending_d~3_combout  # !\pending~1657_combout 
+
+	.dataa(\pending~1657_combout ),
+	.datab(\pending_d~3_combout ),
+	.datac(\LessThan6~22_combout ),
+	.datad(\state~1371_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\pending~1658_combout ),
+	.regout(),
+	.cout(),
+	.cascout(\pending~1708 ));
+// synopsys translate_off
+defparam \pending~1658 .clock_enable_mode = "false";
+defparam \pending~1658 .lut_mask = "7fff";
+defparam \pending~1658 .operation_mode = "normal";
+defparam \pending~1658 .output_mode = "none";
+defparam \pending~1658 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC7_D35
+flex10ke_lcell \pending~1669 (
+// Equation(s):
+// \pending~1710  = (!\LessThan6~22_combout  & \state.DOOR~regout  # !\pending_d~3_combout  # !\state~1385_combout ) & CASCADE(\pending~1708 )
+
+	.dataa(\state~1385_combout ),
+	.datab(\pending_d~3_combout ),
+	.datac(\LessThan6~22_combout ),
+	.datad(\state.DOOR~regout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(\pending~1708 ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\pending~1669_combout ),
+	.regout(),
+	.cout(),
+	.cascout(\pending~1710 ));
+// synopsys translate_off
+defparam \pending~1669 .clock_enable_mode = "false";
+defparam \pending~1669 .lut_mask = "7f77";
+defparam \pending~1669 .operation_mode = "normal";
+defparam \pending~1669 .output_mode = "none";
+defparam \pending~1669 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC8_D35
+flex10ke_lcell \pending~1667 (
+// Equation(s):
+// \pending~1667_combout  = (\Mux0~59_combout  # !\pending~1646_combout  # !\pending_d~3_combout  # !\state~1371_combout ) & CASCADE(\pending~1710 )
+
+	.dataa(\state~1371_combout ),
+	.datab(\pending_d~3_combout ),
+	.datac(\pending~1646_combout ),
+	.datad(\Mux0~59_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(\pending~1710 ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\pending~1667_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \pending~1667 .clock_enable_mode = "false";
+defparam \pending~1667 .lut_mask = "ff7f";
+defparam \pending~1667 .operation_mode = "normal";
+defparam \pending~1667 .output_mode = "comb_only";
+defparam \pending~1667 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC1_D35
+flex10ke_lcell \pending[3] (
+// Equation(s):
+// pending[3] = DFFEA(!\pending~1667_combout , GLOBAL(\clk~dataout ), , , , , )
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(vcc),
+	.datad(\pending~1667_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(pending[3]),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \pending[3] .clock_enable_mode = "false";
+defparam \pending[3] .lut_mask = "00ff";
+defparam \pending[3] .operation_mode = "normal";
+defparam \pending[3] .output_mode = "reg_only";
+defparam \pending[3] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC8_D34
+flex10ke_lcell \pending_d~3 (
+// Equation(s):
+// \pending_d~3_combout  = pending[3] # !req_prev[3] & req_sync[3]
+
+	.dataa(vcc),
+	.datab(req_prev[3]),
+	.datac(req_sync[3]),
+	.datad(pending[3]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\pending_d~3_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \pending_d~3 .clock_enable_mode = "false";
+defparam \pending_d~3 .lut_mask = "ff30";
+defparam \pending_d~3 .operation_mode = "normal";
+defparam \pending_d~3 .output_mode = "comb_only";
+defparam \pending_d~3 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC4_D33
+flex10ke_lcell \Mux1~15 (
+// Equation(s):
+// \Mux1~15_combout  = \Mux1~14_combout  & (\pending_d~0_combout  # !floor[1]) # !\Mux1~14_combout  & (floor[1] & \pending_d~3_combout )
+
+	.dataa(\pending_d~0_combout ),
+	.datab(\Mux1~14_combout ),
+	.datac(floor[1]),
+	.datad(\pending_d~3_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Mux1~15_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Mux1~15 .clock_enable_mode = "false";
+defparam \Mux1~15 .lut_mask = "bc8c";
+defparam \Mux1~15 .operation_mode = "normal";
+defparam \Mux1~15 .output_mode = "comb_only";
+defparam \Mux1~15 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC4_D26
+flex10ke_lcell \state~1372 (
+// Equation(s):
+// \state~1372_combout  = \state~1371_combout  & \state.UP~regout  & \Mux1~15_combout  & \always1~8_combout 
+
+	.dataa(\state~1371_combout ),
+	.datab(\state.UP~regout ),
+	.datac(\Mux1~15_combout ),
+	.datad(\always1~8_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\state~1372_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \state~1372 .clock_enable_mode = "false";
+defparam \state~1372 .lut_mask = "8000";
+defparam \state~1372 .operation_mode = "normal";
+defparam \state~1372 .output_mode = "comb_only";
+defparam \state~1372 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC5_D26
+flex10ke_lcell \state~1374 (
+// Equation(s):
+// \state~1374_combout  = \state~1372_combout  # \state~1371_combout  & \state.DOWN~regout  & \state~1373_combout 
+
+	.dataa(\state~1371_combout ),
+	.datab(\state.DOWN~regout ),
+	.datac(\state~1373_combout ),
+	.datad(\state~1372_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\state~1374_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \state~1374 .clock_enable_mode = "false";
+defparam \state~1374 .lut_mask = "ff80";
+defparam \state~1374 .operation_mode = "normal";
+defparam \state~1374 .output_mode = "comb_only";
+defparam \state~1374 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC8_D26
+flex10ke_lcell \state.DOOR (
+// Equation(s):
+// \state.DOOR~regout  = DFFEA(\state~1375_combout  # \state~1374_combout  # \state~1376_combout  & \state~1371_combout , GLOBAL(\clk~dataout ), , , , , )
+
+	.dataa(\state~1376_combout ),
+	.datab(\state~1371_combout ),
+	.datac(\state~1375_combout ),
+	.datad(\state~1374_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(\state.DOOR~regout ),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \state.DOOR .clock_enable_mode = "false";
+defparam \state.DOOR .lut_mask = "fff8";
+defparam \state.DOOR .operation_mode = "normal";
+defparam \state.DOOR .output_mode = "reg_only";
+defparam \state.DOOR .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC3_D24
+flex10ke_lcell \pending~1655 (
+// Equation(s):
+// \pending~1703  = !\state~1371_combout  # !\Decoder2~34_combout  # !\pending_d~0_combout  # !\pending~1654_combout 
+
+	.dataa(\pending~1654_combout ),
+	.datab(\pending_d~0_combout ),
+	.datac(\Decoder2~34_combout ),
+	.datad(\state~1371_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\pending~1655_combout ),
+	.regout(),
+	.cout(),
+	.cascout(\pending~1703 ));
+// synopsys translate_off
+defparam \pending~1655 .clock_enable_mode = "false";
+defparam \pending~1655 .lut_mask = "7fff";
+defparam \pending~1655 .operation_mode = "normal";
+defparam \pending~1655 .output_mode = "none";
+defparam \pending~1655 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC4_D24
+flex10ke_lcell \pending~1668 (
+// Equation(s):
+// \pending~1705  = (!\Decoder2~34_combout  & \state.DOOR~regout  # !\pending_d~0_combout  # !\state~1385_combout ) & CASCADE(\pending~1703 )
+
+	.dataa(\state~1385_combout ),
+	.datab(\pending_d~0_combout ),
+	.datac(\Decoder2~34_combout ),
+	.datad(\state.DOOR~regout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(\pending~1703 ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\pending~1668_combout ),
+	.regout(),
+	.cout(),
+	.cascout(\pending~1705 ));
+// synopsys translate_off
+defparam \pending~1668 .clock_enable_mode = "false";
+defparam \pending~1668 .lut_mask = "7f77";
+defparam \pending~1668 .operation_mode = "normal";
+defparam \pending~1668 .output_mode = "none";
+defparam \pending~1668 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC5_D24
+flex10ke_lcell \pending~1664 (
+// Equation(s):
+// \pending~1664_combout  = (\Mux0~59_combout  # !\pending~1628_combout  # !\pending_d~0_combout  # !\state~1371_combout ) & CASCADE(\pending~1705 )
+
+	.dataa(\state~1371_combout ),
+	.datab(\pending_d~0_combout ),
+	.datac(\pending~1628_combout ),
+	.datad(\Mux0~59_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(\pending~1705 ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\pending~1664_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \pending~1664 .clock_enable_mode = "false";
+defparam \pending~1664 .lut_mask = "ff7f";
+defparam \pending~1664 .operation_mode = "normal";
+defparam \pending~1664 .output_mode = "comb_only";
+defparam \pending~1664 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC6_D24
+flex10ke_lcell \pending[0] (
+// Equation(s):
+// pending[0] = DFFEA(!\pending~1664_combout , GLOBAL(\clk~dataout ), , , , , )
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(vcc),
+	.datad(\pending~1664_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(pending[0]),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \pending[0] .clock_enable_mode = "false";
+defparam \pending[0] .lut_mask = "00ff";
+defparam \pending[0] .operation_mode = "normal";
+defparam \pending[0] .output_mode = "reg_only";
+defparam \pending[0] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC1_D24
+flex10ke_lcell \pending_d~0 (
+// Equation(s):
+// \pending_d~0_combout  = pending[0] # !req_prev[0] & req_sync[0]
+
+	.dataa(vcc),
+	.datab(req_prev[0]),
+	.datac(req_sync[0]),
+	.datad(pending[0]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\pending_d~0_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \pending_d~0 .clock_enable_mode = "false";
+defparam \pending_d~0 .lut_mask = "ff30";
+defparam \pending_d~0 .operation_mode = "normal";
+defparam \pending_d~0 .output_mode = "comb_only";
+defparam \pending_d~0 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC7_D32
+flex10ke_lcell \Mux2~15 (
+// Equation(s):
+// \Mux2~15_combout  = \Mux2~14_combout  & (\pending_d~2_combout  # !floor[0]) # !\Mux2~14_combout  & (floor[0] & \pending_d~0_combout )
+
+	.dataa(\pending_d~2_combout ),
+	.datab(\Mux2~14_combout ),
+	.datac(floor[0]),
+	.datad(\pending_d~0_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Mux2~15_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Mux2~15 .clock_enable_mode = "false";
+defparam \Mux2~15 .lut_mask = "bc8c";
+defparam \Mux2~15 .operation_mode = "normal";
+defparam \Mux2~15 .output_mode = "comb_only";
+defparam \Mux2~15 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC3_D32
+flex10ke_lcell \state~1373 (
+// Equation(s):
+// \state~1373_combout  = \Mux2~15_combout  & \always1~9_combout 
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(\Mux2~15_combout ),
+	.datad(\always1~9_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\state~1373_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \state~1373 .clock_enable_mode = "false";
+defparam \state~1373 .lut_mask = "f000";
+defparam \state~1373 .operation_mode = "normal";
+defparam \state~1373 .output_mode = "comb_only";
+defparam \state~1373 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC1_D32
+flex10ke_lcell \pending~1635 (
+// Equation(s):
+// \pending~1635_combout  = \state.DOWN~regout  & (floor[0] # !\state~1373_combout  # !floor[1])
+
+	.dataa(floor[1]),
+	.datab(\state~1373_combout ),
+	.datac(floor[0]),
+	.datad(\state.DOWN~regout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\pending~1635_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \pending~1635 .clock_enable_mode = "false";
+defparam \pending~1635 .lut_mask = "f700";
+defparam \pending~1635 .operation_mode = "normal";
+defparam \pending~1635 .output_mode = "comb_only";
+defparam \pending~1635 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC8_D30
+flex10ke_lcell \pending~1637 (
+// Equation(s):
+// \pending~1637_combout  = \pending~1635_combout  # \state.UP~regout  & \Decoder2~34_combout  # !\pending~1636_combout 
+
+	.dataa(\pending~1636_combout ),
+	.datab(\state.UP~regout ),
+	.datac(\Decoder2~34_combout ),
+	.datad(\pending~1635_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\pending~1637_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \pending~1637 .clock_enable_mode = "false";
+defparam \pending~1637 .lut_mask = "ffd5";
+defparam \pending~1637 .operation_mode = "normal";
+defparam \pending~1637 .output_mode = "comb_only";
+defparam \pending~1637 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC7_D28
+flex10ke_lcell \pending~1631 (
+// Equation(s):
+// \pending~1631_combout  = \Mux0~59_combout  & (\state.DOWN~regout  # \state.UP~regout ) # !\pending~1630_combout 
+
+	.dataa(\pending~1630_combout ),
+	.datab(\state.DOWN~regout ),
+	.datac(\state.UP~regout ),
+	.datad(\Mux0~59_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\pending~1631_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \pending~1631 .clock_enable_mode = "false";
+defparam \pending~1631 .lut_mask = "fd55";
+defparam \pending~1631 .operation_mode = "normal";
+defparam \pending~1631 .output_mode = "comb_only";
+defparam \pending~1631 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC1_D28
+flex10ke_lcell \pending~1632 (
+// Equation(s):
+// \pending~1632_combout  = !\reset~dataout  & \Equal0~340_combout  & \pending~1631_combout 
+
+	.dataa(vcc),
+	.datab(\reset~dataout ),
+	.datac(\Equal0~340_combout ),
+	.datad(\pending~1631_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\pending~1632_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \pending~1632 .clock_enable_mode = "false";
+defparam \pending~1632 .lut_mask = "3000";
+defparam \pending~1632 .operation_mode = "normal";
+defparam \pending~1632 .output_mode = "comb_only";
+defparam \pending~1632 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC5_D30
+flex10ke_lcell \pending~1634 (
+// Equation(s):
+// \pending~1687  = !\pending~1633_combout  & (\Decoder2~32_combout  # !\pending~1632_combout  # !\pending_d~1_combout )
+
+	.dataa(\pending~1633_combout ),
+	.datab(\pending_d~1_combout ),
+	.datac(\pending~1632_combout ),
+	.datad(\Decoder2~32_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\pending~1634_combout ),
+	.regout(),
+	.cout(),
+	.cascout(\pending~1687 ));
+// synopsys translate_off
+defparam \pending~1634 .clock_enable_mode = "false";
+defparam \pending~1634 .lut_mask = "5515";
+defparam \pending~1634 .operation_mode = "normal";
+defparam \pending~1634 .output_mode = "none";
+defparam \pending~1634 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC6_D30
+flex10ke_lcell \pending~1665 (
+// Equation(s):
+// \pending~1665_combout  = (\Mux0~59_combout  # !\pending~1637_combout  # !\pending_d~1_combout  # !\state~1371_combout ) & CASCADE(\pending~1687 )
+
+	.dataa(\state~1371_combout ),
+	.datab(\pending_d~1_combout ),
+	.datac(\pending~1637_combout ),
+	.datad(\Mux0~59_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(\pending~1687 ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\pending~1665_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \pending~1665 .clock_enable_mode = "false";
+defparam \pending~1665 .lut_mask = "ff7f";
+defparam \pending~1665 .operation_mode = "normal";
+defparam \pending~1665 .output_mode = "comb_only";
+defparam \pending~1665 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC2_D30
+flex10ke_lcell \pending[1] (
+// Equation(s):
+// pending[1] = DFFEA(!\pending~1665_combout , GLOBAL(\clk~dataout ), , , , , )
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(vcc),
+	.datad(\pending~1665_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(pending[1]),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \pending[1] .clock_enable_mode = "false";
+defparam \pending[1] .lut_mask = "00ff";
+defparam \pending[1] .operation_mode = "normal";
+defparam \pending[1] .output_mode = "reg_only";
+defparam \pending[1] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC1_D30
+flex10ke_lcell \pending_d~1 (
+// Equation(s):
+// \pending_d~1_combout  = pending[1] # !req_prev[1] & req_sync[1]
+
+	.dataa(vcc),
+	.datab(req_prev[1]),
+	.datac(req_sync[1]),
+	.datad(pending[1]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\pending_d~1_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \pending_d~1 .clock_enable_mode = "false";
+defparam \pending_d~1 .lut_mask = "ff30";
+defparam \pending_d~1 .operation_mode = "normal";
+defparam \pending_d~1 .output_mode = "comb_only";
+defparam \pending_d~1 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC6_D27
+flex10ke_lcell \above~55 (
+// Equation(s):
+// \above~55_combout  = \Decoder2~34_combout  & (\pending_d~3_combout  & \LessThan6~22_combout ) # !\Decoder2~34_combout  & (\pending_d~1_combout  # \pending_d~3_combout  & \LessThan6~22_combout )
+
+	.dataa(\Decoder2~34_combout ),
+	.datab(\pending_d~1_combout ),
+	.datac(\pending_d~3_combout ),
+	.datad(\LessThan6~22_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\above~55_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \above~55 .clock_enable_mode = "false";
+defparam \above~55 .lut_mask = "f444";
+defparam \above~55 .operation_mode = "normal";
+defparam \above~55 .output_mode = "comb_only";
+defparam \above~55 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC3_D27
+flex10ke_lcell \above~56 (
+// Equation(s):
+// \above~56_combout  = \above~55_combout  # !floor[1] & \pending_d~2_combout 
+
+	.dataa(vcc),
+	.datab(floor[1]),
+	.datac(\pending_d~2_combout ),
+	.datad(\above~55_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\above~56_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \above~56 .clock_enable_mode = "false";
+defparam \above~56 .lut_mask = "ff30";
+defparam \above~56 .operation_mode = "normal";
+defparam \above~56 .output_mode = "comb_only";
+defparam \above~56 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC5_D28
+flex10ke_lcell \state~1388 (
+// Equation(s):
+// \state~1388_combout  = !\Mux0~59_combout  & (!\always1~9_combout  & \state.DOWN~regout  # !\state.IDLE~regout )
+
+	.dataa(\Mux0~59_combout ),
+	.datab(\state.IDLE~regout ),
+	.datac(\always1~9_combout ),
+	.datad(\state.DOWN~regout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\state~1388_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \state~1388 .clock_enable_mode = "false";
+defparam \state~1388 .lut_mask = "1511";
+defparam \state~1388 .operation_mode = "normal";
+defparam \state~1388 .output_mode = "comb_only";
+defparam \state~1388 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC3_D28
+flex10ke_lcell \state~1387 (
+// Equation(s):
+// \state~1412  = \state~1386_combout  & !\always1~8_combout  & (!\state.UP~regout  # !\state~1385_combout ) # !\state~1386_combout  & (!\state.UP~regout  # !\state~1385_combout )
+
+	.dataa(\state~1386_combout ),
+	.datab(\always1~8_combout ),
+	.datac(\state~1385_combout ),
+	.datad(\state.UP~regout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\state~1387_combout ),
+	.regout(),
+	.cout(),
+	.cascout(\state~1412 ));
+// synopsys translate_off
+defparam \state~1387 .clock_enable_mode = "false";
+defparam \state~1387 .lut_mask = "0777";
+defparam \state~1387 .operation_mode = "normal";
+defparam \state~1387 .output_mode = "none";
+defparam \state~1387 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC4_D28
+flex10ke_lcell \state~1391 (
+// Equation(s):
+// \state~1391_combout  = (!\state~1388_combout  & !\state~1363_combout  # !\above~56_combout  # !\state~1371_combout ) & CASCADE(\state~1412 )
+
+	.dataa(\state~1371_combout ),
+	.datab(\above~56_combout ),
+	.datac(\state~1388_combout ),
+	.datad(\state~1363_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(\state~1412 ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\state~1391_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \state~1391 .clock_enable_mode = "false";
+defparam \state~1391 .lut_mask = "777f";
+defparam \state~1391 .operation_mode = "normal";
+defparam \state~1391 .output_mode = "comb_only";
+defparam \state~1391 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC6_D28
+flex10ke_lcell \state.UP (
+// Equation(s):
+// \state.UP~regout  = DFFEA(!\state~1391_combout , GLOBAL(\clk~dataout ), , , , , )
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(vcc),
+	.datad(\state~1391_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(\state.UP~regout ),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \state.UP .clock_enable_mode = "false";
+defparam \state.UP .lut_mask = "00ff";
+defparam \state.UP .operation_mode = "normal";
+defparam \state.UP .output_mode = "reg_only";
+defparam \state.UP .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC2_D32
+flex10ke_lcell \pending~1641 (
+// Equation(s):
+// \pending~1641_combout  = \state.DOWN~regout  & (!\state~1373_combout  # !floor[1] # !floor[0])
+
+	.dataa(floor[0]),
+	.datab(floor[1]),
+	.datac(\state~1373_combout ),
+	.datad(\state.DOWN~regout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\pending~1641_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \pending~1641 .clock_enable_mode = "false";
+defparam \pending~1641 .lut_mask = "7f00";
+defparam \pending~1641 .operation_mode = "normal";
+defparam \pending~1641 .output_mode = "comb_only";
+defparam \pending~1641 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC8_D31
+flex10ke_lcell \pending~1642 (
+// Equation(s):
+// \pending~1642_combout  = \pending~1641_combout  # !\Decoder2~32_combout  & \state.UP~regout  # !\pending~1636_combout 
+
+	.dataa(\pending~1636_combout ),
+	.datab(\Decoder2~32_combout ),
+	.datac(\state.UP~regout ),
+	.datad(\pending~1641_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\pending~1642_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \pending~1642 .clock_enable_mode = "false";
+defparam \pending~1642 .lut_mask = "ff75";
+defparam \pending~1642 .operation_mode = "normal";
+defparam \pending~1642 .output_mode = "comb_only";
+defparam \pending~1642 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC6_D31
+flex10ke_lcell \pending~1640 (
+// Equation(s):
+// \pending~1694  = !\pending~1639_combout  & (\Decoder2~33_combout  # !\pending~1632_combout  # !\pending_d~2_combout )
+
+	.dataa(\pending~1639_combout ),
+	.datab(\pending_d~2_combout ),
+	.datac(\pending~1632_combout ),
+	.datad(\Decoder2~33_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\pending~1640_combout ),
+	.regout(),
+	.cout(),
+	.cascout(\pending~1694 ));
+// synopsys translate_off
+defparam \pending~1640 .clock_enable_mode = "false";
+defparam \pending~1640 .lut_mask = "5515";
+defparam \pending~1640 .operation_mode = "normal";
+defparam \pending~1640 .output_mode = "none";
+defparam \pending~1640 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC7_D31
+flex10ke_lcell \pending~1666 (
+// Equation(s):
+// \pending~1666_combout  = (\Mux0~59_combout  # !\pending~1642_combout  # !\pending_d~2_combout  # !\state~1371_combout ) & CASCADE(\pending~1694 )
+
+	.dataa(\state~1371_combout ),
+	.datab(\pending_d~2_combout ),
+	.datac(\pending~1642_combout ),
+	.datad(\Mux0~59_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(\pending~1694 ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\pending~1666_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \pending~1666 .clock_enable_mode = "false";
+defparam \pending~1666 .lut_mask = "ff7f";
+defparam \pending~1666 .operation_mode = "normal";
+defparam \pending~1666 .output_mode = "comb_only";
+defparam \pending~1666 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC3_D31
+flex10ke_lcell \pending[2] (
+// Equation(s):
+// pending[2] = DFFEA(!\pending~1666_combout , GLOBAL(\clk~dataout ), , , , , )
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(vcc),
+	.datad(\pending~1666_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(pending[2]),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \pending[2] .clock_enable_mode = "false";
+defparam \pending[2] .lut_mask = "00ff";
+defparam \pending[2] .operation_mode = "normal";
+defparam \pending[2] .output_mode = "reg_only";
+defparam \pending[2] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC1_D31
+flex10ke_lcell \pending_d~2 (
+// Equation(s):
+// \pending_d~2_combout  = pending[2] # !req_prev[2] & req_sync[2]
+
+	.dataa(vcc),
+	.datab(req_prev[2]),
+	.datac(req_sync[2]),
+	.datad(pending[2]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\pending_d~2_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \pending_d~2 .clock_enable_mode = "false";
+defparam \pending_d~2 .lut_mask = "ff30";
+defparam \pending_d~2 .operation_mode = "normal";
+defparam \pending_d~2 .output_mode = "comb_only";
+defparam \pending_d~2 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC1_D27
+flex10ke_lcell \always1~8 (
+// Equation(s):
+// \always1~8_combout  = floor[1] & !floor[0] & (\above~55_combout ) # !floor[1] & (\pending_d~2_combout  # \above~55_combout )
+
+	.dataa(floor[1]),
+	.datab(floor[0]),
+	.datac(\pending_d~2_combout ),
+	.datad(\above~55_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\always1~8_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \always1~8 .clock_enable_mode = "false";
+defparam \always1~8 .lut_mask = "7750";
+defparam \always1~8 .operation_mode = "normal";
+defparam \always1~8 .output_mode = "comb_only";
+defparam \always1~8 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC7_D27
+flex10ke_lcell \state~1366 (
+// Equation(s):
+// \state~1366_combout  = !\always1~8_combout  & \state.UP~regout 
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(\always1~8_combout ),
+	.datad(\state.UP~regout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\state~1366_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \state~1366 .clock_enable_mode = "false";
+defparam \state~1366 .lut_mask = "0f00";
+defparam \state~1366 .operation_mode = "normal";
+defparam \state~1366 .output_mode = "comb_only";
+defparam \state~1366 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC2_D27
+flex10ke_lcell \state~1368 (
+// Equation(s):
+// \state~1368_combout  = \below~57_combout  & \Equal0~340_combout  & (\state~1367_combout  # \state~1366_combout )
+
+	.dataa(\state~1367_combout ),
+	.datab(\state~1366_combout ),
+	.datac(\below~57_combout ),
+	.datad(\Equal0~340_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\state~1368_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \state~1368 .clock_enable_mode = "false";
+defparam \state~1368 .lut_mask = "e000";
+defparam \state~1368 .operation_mode = "normal";
+defparam \state~1368 .output_mode = "comb_only";
+defparam \state~1368 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC4_D32
+flex10ke_lcell \state~1369 (
+// Equation(s):
+// \state~1369_combout  = \state~1368_combout  # !\Mux2~15_combout  & \state.DOWN~regout  & \always1~9_combout 
+
+	.dataa(\Mux2~15_combout ),
+	.datab(\state.DOWN~regout ),
+	.datac(\always1~9_combout ),
+	.datad(\state~1368_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\state~1369_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \state~1369 .clock_enable_mode = "false";
+defparam \state~1369 .lut_mask = "ff40";
+defparam \state~1369 .operation_mode = "normal";
+defparam \state~1369 .output_mode = "comb_only";
+defparam \state~1369 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC2_D36
+flex10ke_lcell \state~1364 (
+// Equation(s):
+// \state~1364_combout  = !\reset~dataout  & \Equal0~340_combout  & \state_d.IDLE~47_combout  & \below~57_combout 
+
+	.dataa(\reset~dataout ),
+	.datab(\Equal0~340_combout ),
+	.datac(\state_d.IDLE~47_combout ),
+	.datad(\below~57_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\state~1364_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \state~1364 .clock_enable_mode = "false";
+defparam \state~1364 .lut_mask = "4000";
+defparam \state~1364 .operation_mode = "normal";
+defparam \state~1364 .output_mode = "comb_only";
+defparam \state~1364 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC3_D36
+flex10ke_lcell \state~1365 (
+// Equation(s):
+// \state~1365_combout  = \state~1364_combout  # !\Equal0~340_combout  & !\reset~dataout  & \state.DOWN~regout 
+
+	.dataa(\Equal0~340_combout ),
+	.datab(\reset~dataout ),
+	.datac(\state.DOWN~regout ),
+	.datad(\state~1364_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\state~1365_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \state~1365 .clock_enable_mode = "false";
+defparam \state~1365 .lut_mask = "ff10";
+defparam \state~1365 .operation_mode = "normal";
+defparam \state~1365 .output_mode = "comb_only";
+defparam \state~1365 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC8_D36
+flex10ke_lcell \state.DOWN (
+// Equation(s):
+// \state.DOWN~regout  = DFFEA(\state~1365_combout  # !\Mux0~59_combout  & !\reset~dataout  & \state~1369_combout , GLOBAL(\clk~dataout ), , , , , )
+
+	.dataa(\Mux0~59_combout ),
+	.datab(\reset~dataout ),
+	.datac(\state~1369_combout ),
+	.datad(\state~1365_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(\state.DOWN~regout ),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \state.DOWN .clock_enable_mode = "false";
+defparam \state.DOWN .lut_mask = "ff10";
+defparam \state.DOWN .operation_mode = "normal";
+defparam \state.DOWN .output_mode = "reg_only";
+defparam \state.DOWN .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC5_D23
+flex10ke_lcell \pending_d~813 (
+// Equation(s):
+// \pending_d~813_combout  = \pending_d~1_combout  & (floor[1] # !\state.DOOR~regout  # !floor[0])
+
+	.dataa(floor[0]),
+	.datab(\state.DOOR~regout ),
+	.datac(floor[1]),
+	.datad(\pending_d~1_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\pending_d~813_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \pending_d~813 .clock_enable_mode = "false";
+defparam \pending_d~813 .lut_mask = "f700";
+defparam \pending_d~813 .operation_mode = "normal";
+defparam \pending_d~813 .output_mode = "comb_only";
+defparam \pending_d~813 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC1_D23
+flex10ke_lcell \Mux0~56 (
+// Equation(s):
+// \Mux0~56_combout  = floor[0] & (\pending_d~813_combout  # floor[1]) # !floor[0] & \pending_d~814_combout  & (!floor[1])
+
+	.dataa(\pending_d~814_combout ),
+	.datab(floor[0]),
+	.datac(\pending_d~813_combout ),
+	.datad(floor[1]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Mux0~56_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Mux0~56 .clock_enable_mode = "false";
+defparam \Mux0~56 .lut_mask = "cce2";
+defparam \Mux0~56 .operation_mode = "normal";
+defparam \Mux0~56 .output_mode = "comb_only";
+defparam \Mux0~56 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC5_D33
+flex10ke_lcell \pending_d~812 (
+// Equation(s):
+// \pending_d~812_combout  = \pending_d~2_combout  & (floor[0] # !\state.DOOR~regout  # !floor[1])
+
+	.dataa(floor[1]),
+	.datab(\state.DOOR~regout ),
+	.datac(floor[0]),
+	.datad(\pending_d~2_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\pending_d~812_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \pending_d~812 .clock_enable_mode = "false";
+defparam \pending_d~812 .lut_mask = "f700";
+defparam \pending_d~812 .operation_mode = "normal";
+defparam \pending_d~812 .output_mode = "comb_only";
+defparam \pending_d~812 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC3_D33
+flex10ke_lcell \Mux0~57 (
+// Equation(s):
+// \Mux0~57_combout  = \Mux0~56_combout  & (\pending_d~815_combout  # !floor[1]) # !\Mux0~56_combout  & (floor[1] & \pending_d~812_combout )
+
+	.dataa(\pending_d~815_combout ),
+	.datab(\Mux0~56_combout ),
+	.datac(floor[1]),
+	.datad(\pending_d~812_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Mux0~57_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Mux0~57 .clock_enable_mode = "false";
+defparam \Mux0~57 .lut_mask = "bc8c";
+defparam \Mux0~57 .operation_mode = "normal";
+defparam \Mux0~57 .output_mode = "comb_only";
+defparam \Mux0~57 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC3_D29
+flex10ke_lcell \Selector9~252 (
+// Equation(s):
+// \Selector9~252_combout  = !\state.DOWN~regout  & (\Mux0~57_combout  # !\always1~8_combout )
+
+	.dataa(vcc),
+	.datab(\state.DOWN~regout ),
+	.datac(\always1~8_combout ),
+	.datad(\Mux0~57_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Selector9~252_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Selector9~252 .clock_enable_mode = "false";
+defparam \Selector9~252 .lut_mask = "3303";
+defparam \Selector9~252 .operation_mode = "normal";
+defparam \Selector9~252 .output_mode = "comb_only";
+defparam \Selector9~252 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC7_D29
+flex10ke_lcell \floor[0] (
+// Equation(s):
+// floor[0] = DFFEA(!\reset~dataout  & (floor[0] $ (\floor_d[1]~216_combout  & !\Selector9~252_combout )), GLOBAL(\clk~dataout ), , , , , )
+
+	.dataa(\reset~dataout ),
+	.datab(\floor_d[1]~216_combout ),
+	.datac(\Selector9~252_combout ),
+	.datad(floor[0]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(floor[0]),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \floor[0] .clock_enable_mode = "false";
+defparam \floor[0] .lut_mask = "5104";
+defparam \floor[0] .operation_mode = "normal";
+defparam \floor[0] .output_mode = "reg_only";
+defparam \floor[0] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC8_D32
+flex10ke_lcell \always1~9 (
+// Equation(s):
+// \always1~9_combout  = \below~56_combout  & (floor[0] # floor[1]) # !\below~56_combout  & \pending_d~1_combout  & (floor[1])
+
+	.dataa(\pending_d~1_combout ),
+	.datab(floor[0]),
+	.datac(\below~56_combout ),
+	.datad(floor[1]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\always1~9_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \always1~9 .clock_enable_mode = "false";
+defparam \always1~9 .lut_mask = "fac0";
+defparam \always1~9 .operation_mode = "normal";
+defparam \always1~9 .output_mode = "comb_only";
+defparam \always1~9 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC1_C35
+flex10ke_lcell \floor_d[1]~215 (
+// Equation(s):
+// \floor_d[1]~215_combout  = !\state.DOWN~regout  & \Equal0~340_combout  & \state.UP~regout 
+
+	.dataa(vcc),
+	.datab(\state.DOWN~regout ),
+	.datac(\Equal0~340_combout ),
+	.datad(\state.UP~regout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\floor_d[1]~215_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \floor_d[1]~215 .clock_enable_mode = "false";
+defparam \floor_d[1]~215 .lut_mask = "3000";
+defparam \floor_d[1]~215 .operation_mode = "normal";
+defparam \floor_d[1]~215 .output_mode = "comb_only";
+defparam \floor_d[1]~215 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC5_C35
+flex10ke_lcell \floor_d[1]~216 (
+// Equation(s):
+// \floor_d[1]~216_combout  = \floor_d[1]~215_combout  # !\Mux0~57_combout  & \always1~9_combout  & \state_d.IDLE~46_combout 
+
+	.dataa(\Mux0~57_combout ),
+	.datab(\always1~9_combout ),
+	.datac(\state_d.IDLE~46_combout ),
+	.datad(\floor_d[1]~215_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\floor_d[1]~216_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \floor_d[1]~216 .clock_enable_mode = "false";
+defparam \floor_d[1]~216 .lut_mask = "ff40";
+defparam \floor_d[1]~216 .operation_mode = "normal";
+defparam \floor_d[1]~216 .output_mode = "comb_only";
+defparam \floor_d[1]~216 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC5_D29
+flex10ke_lcell \Selector9~253 (
+// Equation(s):
+// \Selector9~253_combout  = \state.DOWN~regout  & (floor[0]) # !\state.DOWN~regout  & (\Mux0~57_combout  # !floor[0] # !\always1~8_combout )
+
+	.dataa(\state.DOWN~regout ),
+	.datab(\always1~8_combout ),
+	.datac(\Mux0~57_combout ),
+	.datad(floor[0]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Selector9~253_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Selector9~253 .clock_enable_mode = "false";
+defparam \Selector9~253 .lut_mask = "fb55";
+defparam \Selector9~253 .operation_mode = "normal";
+defparam \Selector9~253 .output_mode = "comb_only";
+defparam \Selector9~253 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC8_D29
+flex10ke_lcell \floor[1] (
+// Equation(s):
+// floor[1] = DFFEA(!\reset~dataout  & (floor[1] $ (\floor_d[1]~216_combout  & !\Selector9~253_combout )), GLOBAL(\clk~dataout ), , , , , )
+
+	.dataa(\reset~dataout ),
+	.datab(\floor_d[1]~216_combout ),
+	.datac(\Selector9~253_combout ),
+	.datad(floor[1]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(floor[1]),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \floor[1] .clock_enable_mode = "false";
+defparam \floor[1] .lut_mask = "5104";
+defparam \floor[1] .operation_mode = "normal";
+defparam \floor[1] .output_mode = "reg_only";
+defparam \floor[1] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC2_D23
+flex10ke_lcell \Decoder2~32 (
+// Equation(s):
+// \Decoder2~32_combout  = !floor[1] & floor[0]
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(floor[1]),
+	.datad(floor[0]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Decoder2~32_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Decoder2~32 .clock_enable_mode = "false";
+defparam \Decoder2~32 .lut_mask = "0f00";
+defparam \Decoder2~32 .operation_mode = "normal";
+defparam \Decoder2~32 .output_mode = "comb_only";
+defparam \Decoder2~32 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC7_D23
+flex10ke_lcell \Decoder2~38 (
+// Equation(s):
+// \Decoder2~38_combout  = !floor[1] & floor[0]
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(floor[1]),
+	.datad(floor[0]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Decoder2~38_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Decoder2~38 .clock_enable_mode = "false";
+defparam \Decoder2~38 .lut_mask = "0f00";
+defparam \Decoder2~38 .operation_mode = "normal";
+defparam \Decoder2~38 .output_mode = "comb_only";
+defparam \Decoder2~38 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC6_D29
+flex10ke_lcell \floor[0]~363 (
+// Equation(s):
+// \floor[0]~363_regout  = DFFEA(!\reset~dataout  & (floor[0] $ (\floor_d[1]~216_combout  & !\Selector9~252_combout )), GLOBAL(\clk~dataout ), , , , , )
+
+	.dataa(\reset~dataout ),
+	.datab(\floor_d[1]~216_combout ),
+	.datac(\Selector9~252_combout ),
+	.datad(floor[0]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(\floor[0]~363_regout ),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \floor[0]~363 .clock_enable_mode = "false";
+defparam \floor[0]~363 .lut_mask = "5104";
+defparam \floor[0]~363 .operation_mode = "normal";
+defparam \floor[0]~363 .output_mode = "reg_only";
+defparam \floor[0]~363 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC4_D29
+flex10ke_lcell \floor[1]~364 (
+// Equation(s):
+// \floor[1]~364_regout  = DFFEA(!\reset~dataout  & (floor[1] $ (\floor_d[1]~216_combout  & !\Selector9~253_combout )), GLOBAL(\clk~dataout ), , , , , )
+
+	.dataa(\reset~dataout ),
+	.datab(\floor_d[1]~216_combout ),
+	.datac(\Selector9~253_combout ),
+	.datad(floor[1]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(\clk~dataout ),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(\floor[1]~364_regout ),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \floor[1]~364 .clock_enable_mode = "false";
+defparam \floor[1]~364 .lut_mask = "5104";
+defparam \floor[1]~364 .operation_mode = "normal";
+defparam \floor[1]~364 .output_mode = "reg_only";
+defparam \floor[1]~364 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at PIN_20
+flex10ke_io \hex0[0]~I (
+	.datain(\Decoder2~32_combout ),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(),
+	.padio(hex0[0]));
+// synopsys translate_off
+defparam \hex0[0]~I .feedback_mode = "none";
+defparam \hex0[0]~I .operation_mode = "output";
+defparam \hex0[0]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_37
+flex10ke_io \hex0[1]~I (
+	.datain(gnd),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(),
+	.padio(hex0[1]));
+// synopsys translate_off
+defparam \hex0[1]~I .feedback_mode = "none";
+defparam \hex0[1]~I .operation_mode = "output";
+defparam \hex0[1]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_91
+flex10ke_io \hex0[2]~I (
+	.datain(\Decoder2~33_combout ),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(),
+	.padio(hex0[2]));
+// synopsys translate_off
+defparam \hex0[2]~I .feedback_mode = "none";
+defparam \hex0[2]~I .operation_mode = "output";
+defparam \hex0[2]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_131
+flex10ke_io \hex0[3]~I (
+	.datain(\Decoder2~38_combout ),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(),
+	.padio(hex0[3]));
+// synopsys translate_off
+defparam \hex0[3]~I .feedback_mode = "none";
+defparam \hex0[3]~I .operation_mode = "output";
+defparam \hex0[3]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_23
+flex10ke_io \hex0[4]~I (
+	.datain(floor[0]),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(),
+	.padio(hex0[4]));
+// synopsys translate_off
+defparam \hex0[4]~I .feedback_mode = "none";
+defparam \hex0[4]~I .operation_mode = "output";
+defparam \hex0[4]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_19
+flex10ke_io \hex0[5]~I (
+	.datain(\Decoder2~34_combout ),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(),
+	.padio(hex0[5]));
+// synopsys translate_off
+defparam \hex0[5]~I .feedback_mode = "none";
+defparam \hex0[5]~I .operation_mode = "output";
+defparam \hex0[5]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_88
+flex10ke_io \hex0[6]~I (
+	.datain(!floor[1]),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(),
+	.padio(hex0[6]));
+// synopsys translate_off
+defparam \hex0[6]~I .feedback_mode = "none";
+defparam \hex0[6]~I .operation_mode = "output";
+defparam \hex0[6]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_46
+flex10ke_io \moving_up~I (
+	.datain(\state.UP~regout ),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(),
+	.padio(moving_up));
+// synopsys translate_off
+defparam \moving_up~I .feedback_mode = "none";
+defparam \moving_up~I .operation_mode = "output";
+defparam \moving_up~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_36
+flex10ke_io \moving_down~I (
+	.datain(\state.DOWN~regout ),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(),
+	.padio(moving_down));
+// synopsys translate_off
+defparam \moving_down~I .feedback_mode = "none";
+defparam \moving_down~I .operation_mode = "output";
+defparam \moving_down~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_90
+flex10ke_io \door_open~I (
+	.datain(\state.DOOR~regout ),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(),
+	.padio(door_open));
+// synopsys translate_off
+defparam \door_open~I .feedback_mode = "none";
+defparam \door_open~I .operation_mode = "output";
+defparam \door_open~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_48
+flex10ke_io \pending_led[0]~I (
+	.datain(pending[0]),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(),
+	.padio(pending_led[0]));
+// synopsys translate_off
+defparam \pending_led[0]~I .feedback_mode = "none";
+defparam \pending_led[0]~I .operation_mode = "output";
+defparam \pending_led[0]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_44
+flex10ke_io \pending_led[1]~I (
+	.datain(pending[1]),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(),
+	.padio(pending_led[1]));
+// synopsys translate_off
+defparam \pending_led[1]~I .feedback_mode = "none";
+defparam \pending_led[1]~I .operation_mode = "output";
+defparam \pending_led[1]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_41
+flex10ke_io \pending_led[2]~I (
+	.datain(pending[2]),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(),
+	.padio(pending_led[2]));
+// synopsys translate_off
+defparam \pending_led[2]~I .feedback_mode = "none";
+defparam \pending_led[2]~I .operation_mode = "output";
+defparam \pending_led[2]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_92
+flex10ke_io \pending_led[3]~I (
+	.datain(pending[3]),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(),
+	.padio(pending_led[3]));
+// synopsys translate_off
+defparam \pending_led[3]~I .feedback_mode = "none";
+defparam \pending_led[3]~I .operation_mode = "output";
+defparam \pending_led[3]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_22
+flex10ke_io \current_floor[0]~I (
+	.datain(\floor[0]~363_regout ),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(),
+	.padio(current_floor[0]));
+// synopsys translate_off
+defparam \current_floor[0]~I .feedback_mode = "none";
+defparam \current_floor[0]~I .operation_mode = "output";
+defparam \current_floor[0]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_21
+flex10ke_io \current_floor[1]~I (
+	.datain(\floor[1]~364_regout ),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(),
+	.padio(current_floor[1]));
+// synopsys translate_off
+defparam \current_floor[1]~I .feedback_mode = "none";
+defparam \current_floor[1]~I .operation_mode = "output";
+defparam \current_floor[1]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+endmodule

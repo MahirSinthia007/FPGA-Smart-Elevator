@@ -1,0 +1,11 @@
+db/
+incremental_db/
+output_files/
+.qsys_edit/
+*.rpt
+*.summary
+*.smsg
+*.bak
+*.sof
+*.pof
+*.qws
