@@ -9,3 +9,5 @@ output_files/
 *.sof
 *.pof
 *.qws
+*.qpf
+*.qsf
